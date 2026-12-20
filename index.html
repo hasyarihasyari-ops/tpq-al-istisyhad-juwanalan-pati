@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proposal Induk TPQ Al-Istisyhad - Masjid Nurul Falah Juwanalan Pati</title>
+<title>Proposal TPQ Al-Istisyhad - Masjid Nurul Falah Juwanalan Pati</title>
 <style>
   :root {
     --emerald: #064e3b; --emerald-mid: #047857; --emerald-soft: #ecfdf5;
@@ -11,40 +11,46 @@
     --cream: #faf8f5; --white: #ffffff; --text: #1f2937; --muted: #4b5563;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.65; font-size: 15px; }
-  .topbar { position: sticky; top: 0; z-index: 100; background: var(--emerald); color: #fff; padding: 10px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-  .brand-mini { font-weight: 700; font-size: 13.5px; color: #fde68a; }
+  .topbar { position: sticky; top: 0; z-index: 999; background: var(--emerald); color: #fff; padding: 10px 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.18); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand-mini { font-weight: 700; font-size: 13px; color: #fde68a; }
   .nav-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  select.bab-select { padding: 6px 8px; border-radius: 6px; border: 1px solid #10b981; background: #065f46; color: #fff; font-size: 12.5px; max-width: 195px; }
-  .btn { padding: 6px 11px; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-  .btn-wa { background: #16a34a; color: #fff; }
-  .btn-pdf { background: #d97706; color: #fff; }
-  .hero { background: linear-gradient(135deg, #022c22 0%, #064e3b 65%, #065f46 100%); color: #fff; padding: 32px 18px; text-align: center; border-bottom: 5px solid var(--gold-light); }
-  .badge { display: inline-block; background: rgba(217,119,6,0.25); border: 1px solid #fbbf24; color: #fde68a; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 600; margin-bottom: 10px; }
-  .hero h1 { font-size: 24px; line-height: 1.25; margin-bottom: 6px; }
-  .hero h2 { font-size: 15px; font-weight: 400; color: #d1fae5; margin-bottom: 14px; }
+  select.bab-select { padding: 7px 8px; border-radius: 6px; border: 1px solid #10b981; background: #065f46; color: #fff; font-size: 12.5px; max-width: 175px; cursor: pointer; }
+  .btn { padding: 7px 11px; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: #fff; }
+  .btn-wa { background: #16a34a; }
+  .btn-pdf { background: #d97706; }
+  .btn:active { transform: scale(0.97); }
+  .hero { background: linear-gradient(135deg, #022c22 0%, #064e3b 65%, #065f46 100%); color: #fff; padding: 28px 16px; text-align: center; border-bottom: 5px solid var(--gold-light); }
+  .badge { display: inline-block; background: rgba(217,119,6,0.25); border: 1px solid #fbbf24; color: #fde68a; padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+  .hero h1 { font-size: 22px; line-height: 1.25; margin-bottom: 6px; }
+  .hero h2 { font-size: 14.5px; font-weight: 400; color: #d1fae5; margin-bottom: 14px; }
   .hero-quote { max-width: 700px; margin: 0 auto; font-style: italic; font-size: 13px; color: #fef3c7; background: rgba(0,0,0,0.25); padding: 10px 14px; border-radius: 8px; border-left: 3px solid #fbbf24; }
-  .container { max-width: 900px; margin: 18px auto; padding: 0 12px 40px; }
-  .bab-card { background: var(--white); border-radius: 12px; padding: 20px 18px; margin-bottom: 18px; border: 1px solid #e5e7eb; border-top: 4px solid var(--emerald-mid); box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .container { max-width: 880px; margin: 16px auto; padding: 0 12px 40px; }
+  .bab-card { background: var(--white); border-radius: 12px; padding: 18px 16px; margin-bottom: 16px; border: 1px solid #e5e7eb; border-top: 4px solid var(--emerald-mid); box-shadow: 0 2px 6px rgba(0,0,0,0.04); scroll-margin-top: 68px; }
   .bab-card.gold-accent { border-top-color: var(--gold-light); background: #fffdf9; }
-  .bab-title { color: var(--emerald); font-size: 17px; font-weight: 700; border-bottom: 2px solid var(--emerald-soft); padding-bottom: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .bab-tag { background: var(--emerald-soft); color: var(--emerald); font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
-  h3 { font-size: 15px; color: var(--gold); margin: 12px 0 6px; }
+  .bab-title { color: var(--emerald); font-size: 16.5px; font-weight: 700; border-bottom: 2px solid var(--emerald-soft); padding-bottom: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .bab-tag { background: var(--emerald-soft); color: var(--emerald); font-size: 10.5px; padding: 2px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
+  h3 { font-size: 14.5px; color: var(--gold); margin: 12px 0 6px; }
   p { margin-bottom: 9px; }
-  ul, ol { margin: 6px 0 10px 20px; }
+  ul { margin: 6px 0 10px 20px; }
   li { margin-bottom: 4px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin: 12px 0; }
   .kpi-box { background: var(--emerald-soft); border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px; text-align: center; }
-  .kpi-box .num { font-size: 19px; font-weight: 800; color: var(--emerald); }
+  .kpi-box .num { font-size: 18px; font-weight: 800; color: var(--emerald); }
   .kpi-box .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
   .table-wrap { width: 100%; overflow-x: auto; margin: 10px 0; border-radius: 8px; border: 1px solid #d1d5db; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 460px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 440px; }
   th { background: var(--emerald); color: #fff; text-align: left; padding: 8px 10px; font-weight: 600; }
   td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
   tr:nth-child(even) td { background: #f9fafb; }
   .note-box { background: var(--gold-soft); border-left: 4px solid var(--gold-light); padding: 10px 12px; border-radius: 6px; font-size: 13px; margin: 10px 0; }
-  .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; margin-top: 20px; font-size: 13.5px; }
-  .ttd-space { height: 65px; }
+  .media-box { text-align: center; margin: 12px 0; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px dashed #cbd5e1; }
+  .media-box img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .media-cap { font-size: 12px; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-top: 18px; font-size: 13px; }
+  .ttd-space { height: 60px; }
+  @media (max-width: 600px) { .ttd-grid { grid-template-columns: 1fr; gap: 18px; } .ttd-space { height: 45px; } }
   @media print {
     @page { size: A4 portrait; margin: 14mm 12mm; }
     body { background: #fff; font-size: 10.5pt; }
@@ -60,28 +66,29 @@
 <nav class="topbar no-print">
   <div class="brand-mini">TPQ AL-ISTISYHAD • JUWANALAN PATI</div>
   <div class="nav-controls">
-    <select class="bab-select" onchange="if(this.value) location.hash=this.value">
+    <select id="babNav" class="bab-select">
       <option value="">-- Lompat ke Bab --</option>
-      <option value="#ringkasan">Ringkasan Eksekutif</option>
-      <option value="#pengantar">Kata Pengantar</option>
-      <option value="#bab1">Bab I: Pendahuluan</option>
-      <option value="#bab2">Bab II: Identitas, Visi & Misi</option>
-      <option value="#bab3">Bab III: Organisasi & Tata Kelola</option>
-      <option value="#bab4">Bab IV: Kurikulum & Mulok Jawa</option>
-      <option value="#bab5">Bab V: Metode, Jadwal & Evaluasi</option>
-      <option value="#bab6">Bab VI: Dewan Asatidz</option>
-      <option value="#bab7">Bab VII: Santri & Kemitraan Wali</option>
-      <option value="#bab8">Bab VIII: Administrasi & Digital</option>
-      <option value="#bab9">Bab IX: Keuangan & Simulasi</option>
-      <option value="#bab10">Bab X: Sarpras & Keamanan</option>
-      <option value="#bab11">Bab XI: Program & Kalender</option>
-      <option value="#bab12">Bab XII: Implementasi & Roadmap</option>
-      <option value="#bab13">Bab XIII: Kendala & Solusi</option>
-      <option value="#bab14">Bab XIV: Penutup & Pengesahan</option>
-      <option value="#lampiran">Lampiran & Kanal Donasi</option>
+      <option value="ringkasan">Ringkasan Eksekutif</option>
+      <option value="galeri">Foto Gedung TPQ</option>
+      <option value="pengantar">Kata Pengantar</option>
+      <option value="bab1">Bab I: Pendahuluan</option>
+      <option value="bab2">Bab II: Identitas, Visi & Misi</option>
+      <option value="bab3">Bab III: Organisasi & Tata Kelola</option>
+      <option value="bab4">Bab IV: Kurikulum & Mulok Jawa</option>
+      <option value="bab5">Bab V: Metode, Jadwal & Evaluasi</option>
+      <option value="bab6">Bab VI: Dewan Asatidz</option>
+      <option value="bab7">Bab VII: Santri & Wali</option>
+      <option value="bab8">Bab VIII: Administrasi & Visual</option>
+      <option value="bab9">Bab IX: Keuangan & RAB</option>
+      <option value="bab10">Bab X: Sarpras & Keamanan</option>
+      <option value="bab11">Bab XI: Program Unggulan</option>
+      <option value="bab12">Bab XII: Roadmap & KPI</option>
+      <option value="bab13">Bab XIII: Kendala & Solusi</option>
+      <option value="bab14">Bab XIV: Penutup & Pengesahan</option>
+      <option value="lampiran">Lampiran & QRIS Donasi</option>
     </select>
-    <button class="btn btn-wa" onclick="shareWA()">Bagikan WA</button>
-    <button class="btn btn-pdf" onclick="window.print()">Simpan PDF A4</button>
+    <button type="button" id="btnWa" class="btn btn-wa">Bagikan WA</button>
+    <button type="button" id="btnPdf" class="btn btn-pdf">Simpan PDF A4</button>
   </div>
 </nav>
 <header class="hero">
@@ -90,75 +97,167 @@
   <h2>Masjid Nurul Falah — Desa Juwanalan, Kec. Pati, Kab. Pati, Jawa Tengah</h2>
   <div class="hero-quote">“Gedung yang selesai adalah amanah; menghidupkannya dengan kurikulum yang terukur, guru yang dihargai, dan tata kelola yang tertib adalah tugas mulia kita bersama.”</div>
 </header>
-<main class="container"><section id="ringkasan" class="bab-card gold-accent"><div class="bab-title"><span class="bab-tag">Ikhtisar</span> RINGKASAN EKSEKUTIF & DASHBOARD ZWAL</div><p>TPP Al-Istisyhad dirancang sebagai lembaga pendidikan Al-Qur’an berbasis masjid yang memadukan pembelajaran terstruktur, pembinaan akhlak, pelestarian adab Islami-Jawa, dan tata kelola keuangan yang transparan.</p><div class="kpi-grid"><div class="kpi-box"><div class="num">30 Santri</div><div class="lbl">Target Pembukaan Awal</div></div><div class="kpi-box"><div class="num">3 Guru</div><div class="lbl">Rasio Awal 1 : 10</div></div><div class="kpi-box"><div class="num">Rp20.000</div><div class="lbl">Infak Pendidikan / Bulan</div></div><div class="kpi-box"><div class="num">Rp600.000</div><div class="lbl">Estimasi Kas / Bulan</div></div></div><p>Alokasi anggaran bulanan awal: <strong>Bisyaroh 3 guru Rp300.000</strong> (3 × Rp100.000), <strong>operasional rutin Rp150.000</strong> (ATK Rp80.000, listrik/air Rp40.000, kebersihan Rp30.000), dan <strong>cadangan/beasiswa Rp150.000</strong>. Sasaran tahun pertama: kehadiran minimal 90%, laporan keuangan bulanan tepat waktu 100%, serta pertemuan wali santri tiap triwulan.</p></section><section id="pengantar" class="bab-card"><div class="bab-title"><span class="bab-tag">Pengantar</span> KATA PENGANTAR</div><p><em>Assalamu'alaikum warahmatullahi wabarakatuh.</em></p><p>Puji syukur ke hadirat Allah SWT, pembangunan fisik gedung baru <strong>TPP Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati</strong> telah mendekati penyelesaian akhir. Gedung yang representatif adalah awal, bukan akhir. Faktor utama yang menentukan hidup dan berkembangnya sebuah lembaga pendidikan adalah kurikulum yang terarah, guru yang dihormati dan dihargai, pengelolaan administrasi yang tertib, serta kepercayaan penuh dari wali santri dan para donatur.</p><p>Dokumen ini disusun sebagai pedoman bersama bagi Takmir Masjid, Panitia Pembangunan, Pengelola TPQ Dan masyarakat Desa Juwanalan.</p></section><section id="bab1" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab I</span> PENDAHULUAN & LATAR BELAKANG</div><p>Anak-anak di lingkungan Desa Juwanalan dan sekitarnya membutuhkan layanan pendidikan Al-Qur’an yang dekat, aman, tertib, dan menyenangkan. Kehadiran gedung TPP Al-Istisyhad di lingkungan Masjid Nurul Falah menjadi momentum untuk meningkatkan kegiatan mengaji menjadi lembaga pendidikan yang memiliki kurikulum terukur, tenaga pengajar terbina, evaluasi berkala, dan administrasi yang akuntabel.</p><ul><li>Menyelenggarakan pendidikan baca-tulis Al-Qur’an secara bertahap, tartil, dan benar.</li><li>Membentuk kebiasaan ibadah harian, akhlak mulia, kedisiplinan, dan kecintaan kepada masjid.</li><li>Menyediakan sistem penilaian dan pelaporan perkembangan belajar santri yang terukur.</li><li>Membangun organisasi yang transparan, akuntabel, dan berkelanjutan.</li></ul></section><section id="bab2" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab II</span> IDENTITAS LEMBAGA, VISI, MISI & NILAI BUDAYA</ul~</div><ul><li><strong>Nama Lembaga:</strong> Taman Pendidikan Al-Qur’an (TPP) Al-Istisyhad</li><li><strong>Naungan:</strong> Takmir Masjid Nurul Falah (Ketua Takmir: Bpk. Mudhofar)</li><li><strong>Alamat:</strong> Desa Juwanalan, Kec. Pati, Kab. Pati, Jawa Tengah</li><li><strong>Sasaran & Jadwal:</strong> Anak usia 4–12 tahun ke atas (Senin–Jumat, pukul 15.30–17.00 WIB)</li></ul><h3>Visi Lembaga</h3><div class="note-box"><em>“Terwujudnya generasi Qur’ani ii lingkungan Juwanalan dan sekitarnya yang fasih membaca Al-Qur’an, berakhlak mulia, berkarakter santun khas Islami-Jawa, cinta masjid, dan siap menghadapi tantangan zaman.”</em></div><h3>Misi Utama & 5 Nilai Budaya</h3><p><strong>Misi:</strong> (1) Mengajarkan baca Al-Qur’an tartil dan benar; (2) Menanamkan akidah, ibadah, serta akhlak harian; (3) Membiasakan salat berjamaah dan adab Jawa; (4) Mengelola lembaga tertib dan transparan; (5) Bermitra aktif dengan orang tua.</p><p><strong>5 Nilai Budaya:</strong> Qur’ani • Amanah • Tertib • Santun (Unggah-ungguh) • Guyub</p></section><section id="bab3" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab III</span> ORGANISASI & TATA KELOLA</ul~</div><p>Panitia Pembangunan TPQ Al-istisyhad bersifat sementara untuk menyelesaikan fisik gedung dan wajib menyampaikan LPJ kepada Takmir/warga sebelum dibubarkan secara resmi. Operasional pendidikan dijalankan oleh <strong>Pengelola Tetap TPQ Al-Istisyhad</strong> (masa bakti 3 tahun) dipimpin Kepala TPQ <strong>Bapak Pramono</strong> berdasarkan <strong>SK No. 01/HA-TPQI/2027</strong>.</p><div class="table-wrap"><table><tr><th>Posisi</th><th>Tanggung Jawab Utama</th></tr><tr><td><strong>Penasehat/Pembina</strong></td><td>Ketua Takmir Masjid Nurul Falah & Ketua RW 05 Juwanalan; arahan kebijakan umum.</td></tr><tr><td><strong>Kepala TPP</strong></td><td>Bapak Pramono; memimpin operasional harian, membina guru, menjaga mutu, dan melaporkan kinerja.</td></tr><tr><td><strong>Sekretaris</strong></td><td>Mengelola pendaftaran santri, buku induk, presensi, surat-menyurat, dan notulensi rapat.</td></tr><tr><td><strong>Bendahara</strong></td><td>Mengelola kas TPQ terpisah dari kas pembangunan & masjid, mencatat transaksi, serta menyalurkan bisyaroh.</td></tr><tr><td><strong>Koord. Kurikulum</strong></td><td>Melaksanakan placement test, pembagian kelas, jadwal, silabus, dan evaluasi semester.</td></tr><tr><td><strong>Dewan Asatidz</strong></td><td>Mengajar sesuai jadwal, mengisi kartu prestasi harian, menjaga keselamatan, dan membina adab.</td></tr><tr><td><strong>Humas & Sarana</strong></td><td>Komunikasi grup wali santri, publikasi kegiatan, kebersihan, dan inventaris gedung.</td></tr></table></div><p><strong>Mekanisme Pengawasan:</strong> Rapat pengurus & evaluasi guru minimal 1 kali/bulan, pertemuan wali santri setiap 3 bulan, dan evaluasi tahunan bersama Takmir Masjid.</p></section><section id="bab4" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab IV</span> KURIKULUM & MUATAN LOKAL ISLAMI-JAWA</div><p>Penempatan santri dilakukan melalui pemetaan kemampuan awal (<em>placement test</em>), bukan semata-mata usia. Kenaikan jilid bersifat individual sesuai capaian masing-masing anak.</p><div class="table-wrap"><table><tr><th>Jenjang</th><th>Usia Indikatif</th><th>Materi Utama</th><th>Target Capaian</th></tr><tr><td><strong>Pra-TPQ</strong></td><td>4–6 tahun</td><td>Huruf hijaiyah, harakat, doa pendek, adab, motorik & lagu Islami.</td><td>Mengenal huruf hijaiyah, hafal doa dasar, terbiasa salam.</td></tr><tr><td><strong>TPQ Dasar</strong></td><td>7–9 tahun</td><td>Iqra’/Yanbu’a, makhraj dasar, surat pendek, wudu & salat.</td><td>Menyelesaikan jilid bertahap, hafal surat pendek & bacaan salat.</td></tr><tr><td><strong>TPQ Lanjutan</strong></td><td>10–12 tahun</td><td>Tilawah, tajwid praktis, hafalan, akhlak & sejarah Islam.</td><td>Membaca lancar bertajwid serta praktik ibadah mandiri.</td></tr><tr><td><strong>Tahfidz/Remaja</strong></td><td>12+ / Khatam</td><td>Tahfidz Juz 30, fikih remaja, adzan/iqamah, kepemimpinan.</td><td>Target hafalan individual & kader remaja masjid.</td></table></div><p><strong>6 Kelompok Materi:</strong> (1) Al-Qur’an, (2) Ibadah Praktis, (3) Akidah & Akhlak, (4) Sejarah Kebudayaan Islam, (5) Amaliah Berjamaah & Kebersihan Masjid, serta (6) <strong>Muatan Lokal Islami-Jawa</strong> (unggah-ungguh, hormat orang tua/guru, tembang dolanan Islami, dan adab sowan).</p></section><section id="bab5" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab V</span> METODE, JADWAL HARIAN & EVALUASI</div><p>Model pembelajaran memadukan klasikal dan simak-baca privat (rasio awal 1:10). Jadwal utama: <strong>Senin–Jumat pukul 15.30–17.00 WIB</strong>.</p><div class="table-wrap"><table><tr><th>Waktu</th><th>Durasi</th><th>Kegiatan</th><th>Fokus Pembelajaran</th></tr><tr><td>15.30–15.45</td><td>15 menit</td><td><strong>Pembukaan Klasikal</strong></td><td>Salam, doa belajar, muraja’ah bersama, dan apersepsi.</td></tr><tr><td>15.45–16.30</td><td>45 menit</td><td><strong>Setoran Baca Privat</strong></td><td>Guru menyimak bacaan satu per satu dan mengisi kartu prestasi.</td></tr><tr><td>16.30–16.45</td><td>15 menit</td><td><strong>Materi Penunjang</strong></td><td>Hafalan surat/doa, fikih ibadah, adab Jawa, atau kisah teladan.</td></tr><tr><td>16.45–17.00</td><td>15 menit</td><td><strong>Praktik & Penutup</strong></td><td>Praktik wudu/salat, evaluasi ketertiban, doa pulang, dan salim.</td></tr></table></div><p><strong>Evaluasi:</strong> Presensi harian, Kartu Prestasi (Mutaba’ah), Munaqosyah kenaikan jilid, dan Rapor Semester.</p></section><section id="bab6" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab VI</span> DEWAN ASATIDZ (GURU) & PEMBINAAN MUTU</div><ul><li><strong>Standar Kompetensi:</strong> Mampu membaca Al-Qur’an dengan fasih dan tartil, berakhlakul karimah, sabar dalam membimbing anak, serta berkomitmen pada tata tertib lembaga.</li><li><strong>Hak & Kesejahteraan:</strong> Bisyaroh bulanan yang disalurkan tepat waktu (simulasi awal RP100.000/guru/bulan yang akan dievaluasi berkala seiring bertambahnya santri & donasi), seragam resmi, dan pembinaan metode aJar.</li><li><strong>Pembinaan Rutin (1x/bulan):</strong> Tahsin penyamaan bacaan, metodologi mengajar anak, supervisi Kepala TPQ (Bapak Pramono), dan keteladanan adab Jawa.</li></ul></section><section id="bab7" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab VII</span> SANTBI, KEMITRAAN WALI & TATA TERTIB</div><ul><li><strong>Pendaftaran & Perlindungan:</strong> Setiap santri memperoleh Nomor Induk Santri (NIS) dan Kartu Prestasi. Pembinaan disiplin dilakukan secara mendidik <strong>tanpa kekerasan fisik maupun verbal</strong>.</li><li><strong>Keamanan Penjemputan:</strong> Santri usia kecil hanya diserahkan kepada penjemput yang dikenal/diotorisasi wali santri.</li><li><strong>Kemitraan Wali Santri:</strong> Mengantar-jemput tepat waktu, mendampingi <em>muraja’ah</em> di rumah minimal 10 menit/hari, menunaikan infak syahriah tepat waktu, serta mengikuti pertemuan wali tiap triwulan.</li></ul></section><section id="bab8" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab VIII</span> ADMINISTRASI SAMI-MODERN & IDENTITAS VISUAL</div><p><strong>8 Perangkat Administrasi Wajib:</strong> (1) Buku Induk Santri, (2) Presensi Santri & Guru, (3) Kartu Prestasi Harian, (4) Rapor Semester, (5) Buku Kas Keuangan, (6) Arsip Surat & Notulen, (7) Buku Inventaris Barang, dan (8) Dokumentasi Kegiatan.</p><p><strong>Digitalisasi Bertahap:</strong> Database santri dan rekap keuangan dikelola menggunakan Microsoft Excel / Google Drive sebagai cadangan aman, komunikasi melalui WAG resmi, serta pemanfaatan kanal pembayaran QRIS. Identitas visual menggunakan palet <strong>Hijau Zamrud & Emas</strong>.</p></section><section id="bab9" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab IX</span> RENCANA KEUANGAN, RAB AWAL & SIMULASI</div><div class="table-wrap"><table><tr><th>Komponen Anggaran Bulanan</th><th>Perhitungan</th><th>Nilai (Bp/Bl)</th></tr><tr><td><strong>Penerimaan Infak Pendidikan</strong></td><td>30 santri × Rp20.000</td><td><strong>Rp600.000</strong></td></tr><tr><td>Bisyaroh Guru</td><td>3 guru × Rp100.000</td><td>Rp300.000</td></tr><tr><td>ATK & Bahan Ajar</td><td>Anggaran bulanan</td><td>Rp80.000</td></tr><tr><td>Listrik & Air</td><td>Anggaran bulanan</td><td>Rp40.000</td></tr><tr><td>Kebersihan & Perlengkapan</th><td>Anggaran bulanan</td><td>Rp30.000</td></tr><tr><td>Cadangan / Beasiswa Yatim-Dhuafa</td><td>Sisa terencana</td><td>Rp150.000</td></tr></table></div><h3>Simulasi Titik Impas & Skenario Pertembuhan</h3><p>Titik impas biaya pokok Rp450.000/bulan adalah <strong>23 santri</strong> yang membayar penuh. Jika terdapat 5 santri yatim/dhuafa dibebaskan infak, penerimaan Rp500.000 masih mencukupi biaya pokok. Skenario pertembuhan: <strong>Berkembang (45 santri = Rp900.000, 4 guru)</strong> dan <strong>Optimistis (60 santri = Rp1.200.000, 5 guru)</strong>. Kas TPQ dipisahkan dari kas pembangunan & masjid, dengan laporan 1 lembar setiap bulan.</p></section><section id="bab10" class="bab-card"><div class="bab-title"><span class="bab-tag">Bab X</span> SARANA PRASARANA, KEAMANAN & KESEHATAN</div><ul><li>Ruang belajar bersih, terang, ventilasi baik, papan tulis, rak buku, dan alas duduk aman.</li><li>Toilet dan tempat wudu bersih, mudah diawasi, serta tersedia kotak P3K dan alat kebersihan.</li><li>Kabel listrik, stop kontak, pagar, dan area antar-jemput diperiksa berkala demi keselamatan santri.</li></ul></section>
+<main class="container">
+<section id="ringkasan" class="bab-card gold-accent">
+  <div class="bab-title"><span class="bab-tag">Ikhtisar</span> RINGKASAN EKSEKUTIF & DASHBOARD AWAL</div>
+  <p>TPQ Al-Istisyhad dirancang sebagai lembaga pendidikan Al-Qur’an berbasis masjid yang memadukan pembelajaran terstruktur, pembinaan akhlak, pelestarian adab Islami-Jawa, dan tata kelola keuangan yang transparan.</p>
+  <div class="kpi-grid">
+    <div class="kpi-box"><div class="num">30 Santri</div><div class="lbl">Target Pembukaan Awal</div></div>
+    <div class="kpi-box"><div class="num">3 Guru</div><div class="lbl">Rasio Awal 1 : 10</div></div>
+    <div class="kpi-box"><div class="num">Rp20.000</div><div class="lbl">Infak Pendidikan / Bulan</div></div>
+    <div class="kpi-box"><div class="num">Rp600.000</div><div class="lbl">Estimasi Kas / Bulan</div></div>
+  </div>
+  <p>Alokasi anggaran bulanan awal: <strong>Bisyaroh 3 guru Rp300.000</strong> (3 × Rp100.000), <strong>operasional rutin Rp150.000</strong> (ATK Rp80.000, listrik/air Rp40.000, kebersihan Rp30.000), dan <strong>cadangan/beasiswa Rp150.000</strong>.</p>
+</section>
+<section id="galeri" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Visual</span> RANCANGAN & PROGRES GEDUNG TPQ AL-ISTISYHAD</div>
+  <div class="media-box">
+    <img src="gedung-tpq.jpg" alt="Gedung TPQ Al-Istisyhad Masjid Nurul Falah" onerror="this.style.display='none';this.nextElementSibling.innerText='(Slot Foto Gedung: Unggah file gedung-tpq.jpg ke GitHub untuk menampilkan foto bangunan di sini)'">
+    <div class="media-cap">Tampak Depan Gedung Baru TPQ Al-Istisyhad — Komplek Masjid Nurul Falah, Juwanalan, Pati</div>
+  </div>
+</section>
+<section id="pengantar" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Pengantar</span> KATA PENGANTAR</div>
+  <p><em>Assalamu'alaikum warahmatullahi wabarakatuh.</em></p>
+  <p>Puji syukur ke hadirat Allah SWT, pembangunan fisik gedung baru <strong>TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati</strong> telah mendekati penyelesaian akhir. Gedung yang representatif adalah awal, bukan akhir. Faktor utama yang menentukan hidup dan berkembangnya sebuah lembaga pendidikan adalah kurikulum yang terarah, guru yang dihormati dan dihargai, pengelolaan administrasi yang tertib, serta kepercayaan penuh dari wali santri dan para donatur.</p>
+</section>
+<section id="bab1" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab I</span> PENDAHULUAN & LATAR BELAKANG</div>
+  <p>Anak-anak di lingkungan Desa Juwanalan dan sekitarnya membutuhkan layanan pendidikan Al-Qur’an yang dekat, aman, tertib, dan menyenangkan. Kehadiran gedung TPQ Al-Istisyhad di lingkungan Masjid Nurul Falah menjadi momentum untuk meningkatkan kegiatan mengaji tradisional menjadi layanan pendidikan yang terukur dan akuntabel.</p>
+</section>
+<section id="bab2" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab II</span> IDENTITAS, VISI, MISI & NILAI BUDAYA</div>
+  <ul>
+    <li><strong>Nama Lembaga:</strong> Taman Pendidikan Al-Qur’an (TPQ) Al-Istisyhad — Naungan Takmir Masjid Nurul Falah (Ketua Takmir: Bpk. Mudhofar)</li>
+    <li><strong>Alamat & Jadwal:</strong> Desa Juwanalan, Kec. Pati, Kab. Pati • Senin – Jumat, pukul 15.30 – 17.00 WIB</li>
+    <li><strong>Visi:</strong> <em>“Terwujudnya generasi Qur’ani di lingkungan Juwanalan dan sekitarnya yang fasih membaca Al-Qur’an, berakhlak mulia, berkarakter santun khas Islami-Jawa, cinta masjid, dan siap menghadapi tantangan zaman.”</em></li>
+    <li><strong>5 Nilai Budaya:</strong> Qur’ani • Amanah • Tertib • Santun (Unggah-ungguh) • Guyub</li>
+  </ul>
+</section>
+<section id="bab3" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab III</span> ORGANISASI & TATA KELOLA</div>
+  <p>Panitia Pembangunan bersifat sementara hingga LPJ fisik selesai. Operasional pendidikan dijalankan oleh <strong>Pengelola Tetap TPQ Al-Istisyhad</strong> (masa bakti 3 tahun) dipimpin Kepala TPQ <strong>Bapak Pramono</strong> berdasarkan <strong>SK No. 01/HA-TPQI/2027</strong>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Posisi</th><th>Tanggung Jawab Utama</th></tr>
+    <tr><td><strong>Penasehat/Pembina</strong></td><td>Ketua Takmir Masjid Nurul Falah & Ketua RW 05 Juwanalan.</td></tr>
+    <tr><td><strong>Kepala TPQ</strong></td><td>Bapak Pramono; memimpin operasional, membina guru, dan menjaga mutu.</td></tr>
+    <tr><td><strong>Sekretaris</strong></td><td>Data induk santri, presensi, surat-menyurat, dan notulensi rapat.</td></tr>
+    <tr><td><strong>Bendahara</strong></td><td>Mengelola kas TPQ terpisah dari kas pembangunan & masjid, serta menyalurkan bisyaroh.</td></tr>
+    <tr><td><strong>Koord. Kurikulum</strong></td><td>Placement test, pembagian kelas, jadwal, silabus, dan evaluasi semester.</td></tr>
+    <tr><td><strong>Dewan Asatidz</strong></td><td>Mengajar sesuai jadwal, mengisi kartu prestasi harian, dan membina adab.</td></tr>
+    <tr><td><strong>Humas & Sarana</strong></td><td>Komunikasi grup wali santri, publikasi kegiatan, kebersihan, dan inventaris gedung.</td></tr>
+  </table></div>
+</section>
+<section id="bab4" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab IV</span> KURIKULUM & MUATAN LOKAL ISLAMI-JAWA</div>
+  <p>Penempatan santri berdasarkan pemetaan kemampuan awal (<em>placement test</em>), dengan kenaikan jilid secara individual.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Jenjang</th><th>Usia</th><th>Materi Utama</th><th>Target Capaian</th></tr>
+    <tr><td><strong>Pra-TPQ</strong></td><td>4–6 th</td><td>Huruf hijaiyah, harakat, doa pendek, adab & lagu Islami.</td><td>Mengenal huruf hijaiyah, hafal doa dasar & salam.</td></tr>
+    <tr><td><strong>TPQ Dasar</strong></td><td>7–9 th</td><td>Iqra’/Yanbu’a, makhraj dasar, surat pendek, wudu & salat.</td><td>Menyelesaikan jilid bertahap & bacaan salat.</td></tr>
+    <tr><td><strong>TPQ Lanjutan</strong></td><td>10–12 th</td><td>Tilawah, tajwid praktis, hafalan, akhlak & sejarah Islam.</td><td>Membaca lancar bertajwid & ibadah mandiri.</td></tr>
+    <tr><td><strong>Tahfidz/Remaja</strong></td><td>12+ th</td><td>Tahfidz Juz 30, fikih remaja, adzan/iqamah & kepemimpinan.</td><td>Target hafalan individual & kader remaja masjid.</td></tr>
+  </table></div>
+  <p><strong>Muatan Lokal Islami-Jawa:</strong> Unggah-ungguh, hormat orang tua & guru, tembang dolanan Islami, serta adab sowan.</p>
+</section>
+<section id="bab5" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab V</span> METODE, JADWAL HARIAN & EVALUASI</div>
+  <p>Model pembelajaran memadukan klasikal dan simak-baca privat (rasio awal 1:10). Jadwal: <strong>Senin–Jumat pukul 15.30–17.00 WIB</strong> (15 menit pembukaan klasikal, 45 menit setoran baca privat, 15 menit materi penunjang, 15 menit praktik wudu/salat & penutup).</p>
+</section>
+<section id="bab6" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab VI</span> DEWAN ASATIDZ & PEMBINAAN MUTU</div>
+  <p>Guru wajib fasih & tartil membaca Al-Qur’an, berakhlak karimah, mengisi kartu prestasi tiap pertemuan, serta mendapatkan bisyaroh tepat waktu dan pembinaan tahsin/metodologi minimal 1 kali/bulan.</p>
+</section>
+<section id="bab7" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab VII</span> SANTRI, KEMITRAAN WALI & TATA TERTIB</div>
+  <p>Setiap santri mendapat NIS dan Kartu Prestasi. Pembinaan disiplin <strong>tanpa kekerasan fisik maupun verbal</strong>. Wali santri bermitra melalui antar-jemput tepat waktu, pendampingan <em>muraja’ah</em> 10 menit/hari di rumah, infak syahriah tepat waktu, dan pertemuan wali triwulanan.</p>
+</section>
+<section id="bab8" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab VIII</span> ADMINISTRASI SEMI-MODERN & IDENTITAS VISUAL</div>
+  <p>8 perangkat wajib: Buku Induk Santri, Presensi Santri & Guru, Kartu Prestasi Harian, Rapor Semester, Buku Kas Keuangan, Arsip Surat & Notulen, Buku Inventaris, dan Dokumentasi Kegiatan. Database dicadangkan di Microsoft Excel & Google Drive.</p>
+</section>
+<section id="bab9" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab IX</span> KEUANGAN, RAB AWAL & SIMULASI</div>
+  <div class="table-wrap"><table>
+    <tr><th>Komponen Anggaran Bulanan</th><th>Perhitungan</th><th>Nilai (Rp/Bl)</th></tr>
+    <tr><td><strong>Penerimaan Infak Pendidikan</strong></td><td>30 santri × Rp20.000</td><td><strong>Rp600.000</strong></td></tr>
+    <tr><td>Bisyaroh Guru</td><td>3 guru × Rp100.000</td><td>Rp300.000</td></tr>
+    <tr><td>ATK & Bahan Ajar</td><td>Anggaran bulanan</td><td>Rp80.000</td></tr>
+    <tr><td>Listrik & Air</td><td>Anggaran bulanan</td><td>Rp40.000</td></tr>
+    <tr><td>Kebersihan & Perlengkapan</td><td>Anggaran bulanan</td><td>Rp30.000</td></tr>
+    <tr><td>Cadangan / Beasiswa Yatim-Dhuafa</td><td>Sisa terencana</td><td>Rp150.000</td></tr>
+  </table></div>
+  <p><strong>Titik Impas & Pertumbuhan:</strong> Titik impas Rp450.000/bulan (23 santri membayar penuh). Skenario berkembang: 45 santri (Rp900.000, 4 guru) dan optimistis 60 santri (Rp1.200.000, 5 guru). Kas TPQ dipisah dari kas pembangunan & masjid dengan laporan 1 lembar per bulan.</p>
+</section>
+<section id="bab10" class="bab-card">
+  <div class="bab-title"><span class="bab-tag">Bab X</span> SARANA PRASARANA, KEAMANAN & KESEHATAN</div>
+  <p>Ruang belajar bersih, terang, ventilasi baik, papan tulis, rak buku, alas duduk aman, toilet/tempat wudu bersih, kotak P3K, serta pemeriksaan rutin kelistrikan dan keamanan area antar-jemput.</p>
+</section>
 <section id="bab11" class="bab-card">
   <div class="bab-title"><span class="bab-tag">Bab XI</span> PROGRAM UNGGULAN & KALENDER PENDIDIKAN</div>
-  <p><strong>6 Program Unggulan:</strong> (1) <em>Jumat Berkah</em> (kisah teladan, infaq sukarela santri, bersih-bersih masjid), (2) <em>Tahfidz Ceria</em> (papan bintang hafalan bertahap), (3) <em>Parenting Wali Santri</em> setiap triwulan, (4) <em>Festival Anak Sholeh</em> (adzan, hafalan, doa, kaligrafi), (5) <em>Ramadhan Mini Camp</em>, dan (6) <em>Haflah &amp; Wisuda Santri</em> sederhana hemat biaya.</p>
+  <p><strong>6 Program Unggulan:</strong> Jumat Berkah, Tahfidz Ceria, Parenting Wali Santri (triwulan), Festival Anak Sholeh, Ramadhan Mini Camp, dan Haflah/Wisuda Santri hemat biaya.</p>
 </section>
-
 <section id="bab12" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab XII</span> RENCANA IMPLEMENTASI, KPI &amp; ROADMAP 5 TAHUN</div>
-  <h3>1. Rencana 90 Hari Pertama</h3>
-  <div class="table-wrap"><table>
-    <tr><th>Periode</th><th>Agenda Utama</th><th>Hasil yang Diharapkan</th></tr>
-    <tr><td><strong>Hari 1–14</strong></td><td>Pengesahan pengelola (SK No. 01/HA-TPQI/2027), rekrutmen 3 guru, sosialisasi warga, pemeriksaan sarana.</td><td>SK/struktur resmi, jadwal baku, dan kesiapan ruang kelas.</td></tr>
-    <tr><td><strong>Hari 15–30</strong></td><td>Pendaftaran santri, pendataan NIS, <em>placement test</em>, dan pembagian kelompok belajar.</td><td>Target awal 30 santri terdata dan terpetakan kemampuannya.</td></tr>
-    <tr><td><strong>Hari 31–60</strong></td><td>Pembelajaran berjalan rutin Senin–Jumat; presensi harian dan kartu prestasi mulai digunakan.</td><td>Data kehadiran dan capaian belajar awal tersedia.</td></tr>
-    <tr><td><strong>Hari 61–90</strong></td><td>Evaluasi mutu pembelajaran, laporan kas bulanan, serta pertemuan wali santri perdana.</td><td>Perbaikan program dan laporan 90 hari kepada Takmir.</td></tr>
-  </table></div>
-  <h3>2. KPI Tahun Pertama &amp; Indeks Kesiapan (80/100)</h3>
-  <p><strong>Target KPI Tahun 1:</strong> Kehadiran santri &ge;90%, capaian jilid/tilawah &ge;85%, hafalan &ge;80%, adab &amp; disiplin &ge;90%, kepuasan wali &ge;90%, dan laporan keuangan 100% tepat waktu. <strong>Indeks Kesiapan Rancangan: 80/100</strong> (Fasilitas 18/20, Kurikulum 16/20, Guru 14/20, Pembiayaan 15/20, Administrasi 17/20).</p>
-  <h3>3. Roadmap 5 Tahun</h3>
-  <p><strong>Tahun 1:</strong> Fondasi &amp; 30 santri awal &rarr; <strong>Tahun 2:</strong> Konsolidasi &amp; wisuda perdana &rarr; <strong>Tahun 3:</strong> Pengembangan kelas tahfidz &amp; remaja masjid &rarr; <strong>Tahun 4:</strong> Literasi perpustakaan mini &amp; sertifikasi guru &rarr; <strong>Tahun 5:</strong> Lembaga rujukan di Kec. Pati.</p>
+  <div class="bab-title"><span class="bab-tag">Bab XII</span> RENCANA IMPLEMENTASI, KPI & ROADMAP 5 TAHUN</div>
+  <p><strong>Rencana 90 Hari:</strong> Hari 1–14 (LPJ Panitia, SK Pengelola, rekrut 3 guru) → Hari 15–30 (Pendaftaran & placement test 30 santri) → Hari 31–60 (Pembelajaran & kartu prestasi aktif) → Hari 61–90 (Evaluasi mutu, laporan kas & pertemuan wali perdana).</p>
+  <p><strong>KPI Tahun 1:</strong> Kehadiran ≥90%, capaian jilid ≥85%, hafalan ≥80%, adab ≥90%, kepuasan wali ≥90%, laporan keuangan 100% tepat waktu. <strong>Indeks Kesiapan Rancangan: 80/100</strong>.</p>
+  <p><strong>Roadmap 5 Tahun:</strong> Tahun 1 (Fondasi) → Tahun 2 (Wisuda perdana) → Tahun 3 (Kelas Tahfidz & Madin) → Tahun 4 (Perpustakaan mini & sertifikasi guru) → Tahun 5 (Lembaga rujukan Kec. Pati).</p>
 </section>
-
 <section id="bab13" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab XIII</span> ANALISIS KENDALA &amp; STRATEGI SOLUSI</div>
-  <div class="table-wrap"><table>
-    <tr><th>Potensi Kendala</th><th>Strategi Penanganan &amp; Solusi</th></tr>
-    <tr><td><strong>Rekrutmen &amp; Retensi Guru</strong></td><td>Rekrut alumni pesantren/madrasah, pembagian tugas jelas, pembinaan bulanan, dan bisyaroh tepat waktu.</td></tr>
-    <tr><td><strong>Infak Terlambat / Kendala Ekonomi</strong></td><td>Pengingat WA santun, kanal pembayaran QRIS/transfer resmi, serta pembebasan infak bagi santri yatim/dhuafa terdata.</td></tr>
-    <tr><td><strong>Perbedaan Kemampuan Santri</strong></td><td><em>Placement test</em> awal, pengelompokan sesuai kemampuan, dan target kenaikan jilid individual.</td></tr>
-    <tr><td><strong>Administrasi Tidak Konsisten</strong></td><td>Gunakan format Excel baku, tunjuk operator, pemeriksaan bulanan, dan <em>backup</em> Google Drive.</td></tr>
-  </table></div>
+  <div class="bab-title"><span class="bab-tag">Bab XIII</span> ANALISIS KENDALA & STRATEGI SOLUSI</div>
+  <p>Antisipasi retensi guru (rekrut alumni pesantren/madrasah & bisyaroh tepat waktu), infak terlambat (pengingat WA santun, QRIS resmi & beasiswa yatim-dhuafa), perbedaan kemampuan (placement test), serta konsistensi administrasi (format Excel baku & backup Google Drive).</p>
 </section>
 <section id="bab14" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab XIV</span> PENUTUP &amp; LEMBAR PENGESAHAN RESMI</div>
-  <p>Proposal ini menjadi pedoman awal pendirian dan pengembangan TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati. Semoga setiap ikhtiar menjadi amal jariyah dan melahirkan generasi Qur’ani yang berakhlak mulia. <em>Amin ya Rabbal ‘alamin.</em></p>
-  <p style="text-align:right;margin-top:14px;">Juwanalan, .................................... 2027</p>
+  <div class="bab-title"><span class="bab-tag">Bab XIV</span> PENUTUP & LEMBAR PENGESAHAN RESMI</div>
+  <p>Proposal ini menjadi pedoman awal pendirian dan pengembangan TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati. Semoga setiap ikhtiar menjadi amal jariyah. <em>Amin ya Rabbal ‘alamin.</em></p>
+  <p style="text-align:right;margin-top:12px;">Juwanalan, .................................... 2027</p>
   <div class="ttd-grid">
     <div>Mengetahui,<br><strong>Ketua Takmir Masjid Nurul Falah</strong><div class="ttd-space"></div><strong>Bp. Mudhofar</strong></div>
     <div>Kepala TPQ Al-Istisyhad,<br><strong>SK No. 01/HA-TPQI/2027</strong><div class="ttd-space"></div><strong>Bp. Pramono</strong></div>
     <div>Menyetujui,<br><strong>Perwakilan Panitia &amp; Wali</strong><div class="ttd-space"></div><strong>(................................)</strong></div>
   </div>
 </section>
-
 <section id="lampiran" class="bab-card gold-accent">
-  <div class="bab-title"><span class="bab-tag">Lampiran</span> PERANGKAT ADMINISTRASI, PANITIA &amp; KANAL DONASI</div>
-  <h3>A. Perangkat Administrasi &amp; Draft Kesepakatan Wali</h3>
-  <ul>
-    <li><strong>Lampiran A:</strong> Formulir Pendaftaran Santri &amp; Surat Kesepakatan Wali Santri (8 poin komitmen dukungan ibadah, infak Rp20.000/bulan dengan keringanan yatim/dhuafa, pemisahan kas TPQ &amp; kas pembangunan, serta pembinaan tanpa kekerasan).</li>
-    <li><strong>Lampiran B &amp; C:</strong> Kartu Prestasi Harian (<em>Mutaba’ah</em>) dan Format Rapor Semester.</li>
-    <li><strong>Lampiran D:</strong> Format Laporan Kas Bulanan 1 Lembar Transparan.</li>
-  </ul>
-  <h3>B. Susunan Panitia Pembangunan TPQ Al-Istisyhad (Masih Berjalan)</h3>
-  <p><strong>Pelindung:</strong> Bpk. Suharto (Ketua RW 5) • <strong>Penasehat:</strong> Bpk. Mudhofar (Ketua Ta’mir), Bpk. Jamal, Bpk. Mukharom, Bpk. Bambang Budilaksono • <strong>Pengawas:</strong> Bpk. Suyuti, Bpk. Parimin, Bpk. Handi • <strong>Ketua:</strong> Bpk. Pramono • <strong>Wakil Ketua:</strong> Bpk. Hariyono • <strong>Sekretaris:</strong> Bpk. Lilik, Bpk. Hasan • <strong>Bendahara:</strong> Bpk. Busono, Bpk. Adli • <strong>Koordinator Seksi:</strong> Dana (Ketua RT 01–11), Humas (Bpk. Jaenal dkk.), Umum (Bpk. Wiji dkk.), Konsumsi (Ibu Niftah dkk.), Keamanan (Bpk. Agung Subagyo dkk.).</p>
-  <h3>C. Kanal Donasi &amp; Infak Pendidikan Resmi</h3>
+  <div class="bab-title"><span class="bab-tag">Lampiran</span> PANITIA PEMBANGUNAN &amp; KANAL DONASI RESMI (QRIS BNI)</div>
+  <p><strong>Susunan Panitia Pembangunan (Masih Berjalan):</strong> Pelindung: Bpk. Suharto (Ketua RW 5) • Penasehat: Bpk. Mudhofar (Ketua Ta’mir), Bpk. Jamal, Bpk. Mukharom, Bpk. Bambang Budilaksono • Pengawas: Bpk. Suyuti, Bpk. Parimin, Bpk. Handi • Ketua: Bpk. Pramono • Wakil Ketua: Bpk. Hariyono • Sekretaris: Bpk. Lilik, Bpk. Hasan • Bendahara: Bpk. Busono, Bpk. Adli • Koord. Seksi: Dana (Ketua RT 01–11), Humas (Bpk. Jaenal dkk.), Umum (Bpk. Wiji dkk.), Konsumsi (Ibu Niftah dkk.), Keamanan (Bpk. Agung Subagyo dkk.).</p>
   <div class="note-box">
     <ul>
       <li><strong>Transfer Bank BNI:</strong> No. Rekening <strong>2148970851</strong> a.n. <strong>Moh Adli Ramon</strong></li>
       <li><strong>QRIS BNI Merchant:</strong> Sekolah TPQ Al Istisyhad — NMID: <strong>ID1026658305382</strong></li>
       <li><strong>Konfirmasi WhatsApp:</strong> Bp. Pramono (<strong>0856-4083-2917</strong>) | Bp. Moh Adli Ramon (<strong>0812-1512-0059</strong>)</li>
     </ul>
-    <em>Catatan Tata Kelola: Kas operasional pendidikan TPQ dipisahkan sepenuhnya dari kas pembangunan fisik dan kas umum masjid.</em>
+  </div>
+  <div class="media-box">
+    <img src="qris-tpq.jpg" alt="QRIS BNI Sekolah TPQ Al Istisyhad" style="max-width:340px;" onerror="this.style.display='none';this.nextElementSibling.innerText='(Slot QRIS BNI: Unggah file qris-tpq.jpg ke GitHub untuk menampilkan kode QRIS di sini)'">
+    <div class="media-cap">Scan QRIS BNI: Sekolah TPQ Al Istisyhad (NMID: ID1026658305382)</div>
   </div>
 </section>
 </main>
 <script>
-function shareWA(){
-  const t = encodeURIComponent("Assalamu'alaikum. Berikut Proposal Induk Pendirian & Pengembangan TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati: " + window.location.href);
-  window.open("https://wa.me" + t, "_blank");
-}
+document.addEventListener("DOMContentLoaded", function(){
+  const nav = document.getElementById("babNav");
+  if(nav){
+    nav.addEventListener("change", function(){
+      if(this.value){
+        const el = document.getElementById(this.value);
+        if(el) el.scrollIntoView({behavior: "smooth"});
+      }
+    });
+  }
+  const btnWa = document.getElementById("btnWa");
+  if(btnWa){
+    btnWa.addEventListener("click", function(){
+      const t = encodeURIComponent("Assalamu'alaikum. Berikut Proposal Induk Pendirian & Pengembangan TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati: " + window.location.href);
+      window.open("https://wa.me" + t, "_blank");
+    });
+  }
+  const btnPdf = document.getElementById("btnPdf");
+  if(btnPdf){
+    btnPdf.addEventListener("click", function(){
+      window.print();
+    });
+  }
+});
 </script>
 </body>
 </html>
