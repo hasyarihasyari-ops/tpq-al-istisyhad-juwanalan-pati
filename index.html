@@ -88,6 +88,8 @@
       <option value="lampiran">Lampiran & QRIS Donasi</option>
     </select>
             <a href="#galeri-progres" class="btn" style="background:#0284c7; color:#ffffff; text-decoration:none; display:inline-flex; align-items:center;">Foto Pembangunan</a>
+    <a href="#lpj-keuangan" class="btn" style="background:#f59e0b; color:#064e3b; font-weight:700; text-decoration:none; display:inline-flex; align-items:center;">LPJ Keuangan</a>
+
 
   <button type="button" class="btn btn-wa" onclick="window.open('https://' + 'wa.me/' + '62811304851' + '?text=' + encodeURIComponent('Assalamu\'alaikum Mbah HA, saya ingin bertanya terkait TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan Pati.'), '_blank')">Hubungi TPQ</button>
   </div>
@@ -632,7 +634,7 @@ document.addEventListener("DOMContentLoaded", function(){
     </div>
   </div>
 
-  <!-- CARA HITUNG -->
+   <!-- CARA HITUNG -->
   <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:8px;">Cara Hitung — Supaya Mudah Dijelaskan di Forum</div>
   <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:18px; font-size:12.5px;">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:10px 14px; border-bottom:1px solid #f1f5f9;">
@@ -641,12 +643,89 @@ document.addEventListener("DOMContentLoaded", function(){
     </div>
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:10px 14px; border-bottom:1px solid #f1f5f9;">
       <strong style="color:#0f172a;">Dana Sisa</strong>
-      <span style="color:#334155;">Rp 115.590.000 − Rp 106.699.500 + Rp 59.500 (utang) = <strong>Rp 8.950.000</strong></span>
+      <span style="color:#334155;">Rp 115.590.000 &minus; Rp 106.699.500 + Rp 59.500 (utang) = <strong>Rp 8.950.000</strong></span>
     </div>
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:10px 14px;">
       <strong style="color:#0f172a;">Sisa Bersih</strong>
+      <span style="color:#334155;">Rp 8.950.000 (Aset) &minus; Rp 59.500 (Utang) = <strong>Rp 8.890.500</strong></span>
+    </div>
+  </div>
 
+  <!-- TABEL RINCIAN SUMBER DANA & ASET -->
+  <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:8px;">Rincian Sumber Dana dan Aset</div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:18px;">
+    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden;">
+      <div style="background:#065f46; color:#ffffff; padding:10px 12px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between;">
+        <span>Uraian Sumber Dana</span><span>Jumlah</span>
+      </div>
+      <div style="font-size:12.5px; color:#1e293b;">
+        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Kas Masjid Nurul Falah Juwanalan Pati</span><strong>Rp 106.900.000</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Sumbangan Tunai (Transfer Bank BNI)</span><strong>Rp 5.950.000</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Sumbangan Non Tunai Material Pembangunan</span><strong>Rp 1.500.000</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Sumbangan Non Tunai (HPS)</span><strong>Rp 650.000</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #cbd5e1;"><span>Sumbangan Tunai (Dana Cash)</span><strong>Rp 590.000</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 12px; background:#ecfdf5; color:#065f46; font-weight:800;"><span>Total Dana Terhimpun</span><span>Rp 115.590.000</span></div>
+      </div>
+    </div>
 
+    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; align-self:start;">
+      <div style="background:#1e3a8a; color:#ffffff; padding:10px 12px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between;">
+        <span>Uraian Aset (Aktiva Lancar)</span><span>Jumlah</span>
+      </div>
+      <div style="font-size:12.5px; color:#1e293b;">
+        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Kas Tunai Bank BNI Panitia (a.n. Muh Adli Ramon)</span><strong>Rp 5.950.000</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #cbd5e1;"><span>Kas Tunai (Dana Cash)</span><strong>Rp 3.000.000</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 12px; background:#eff6ff; color:#1e3a8a; font-weight:800;"><span>Total Aset</span><span>Rp 8.950.000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFOGRAFIS PENGELUARAN -->
+  <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:16px;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+      <span style="font-size:14px; font-weight:800; color:#065f46;">📊 Infografis Pengeluaran Dana Pembangunan</span>
+      <span style="background:#fef2f2; color:#991b1b; border:1px solid #fecaca; padding:4px 10px; border-radius:20px; font-size:11.5px; font-weight:700;">Total Biaya Tercatat: Rp 106.699.500 (100%)</span>
+    </div>
+
+    <div style="display:flex; height:14px; border-radius:8px; overflow:hidden; margin-bottom:14px;">
+      <div style="width:95.1%; background:#065f46;"></div>
+      <div style="width:2.4%; background:#b91c1c;"></div>
+      <div style="width:1.4%; background:#d97706;"></div>
+      <div style="width:1.1%; background:#2563eb;"></div>
+    </div>
+
+    <div style="font-size:12.5px;">
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
+          <span>🟩 1. Biaya Kontraktor Pembangunan</span><span style="color:#065f46;">Rp 101.500.000 (95,1%)</span>
+        </div>
+        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:95.1%; background:#065f46; height:100%; border-radius:4px;"></div></div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
+          <span>🟥 2. Biaya Makan Minum Pekerja</span><span style="color:#b91c1c;">Rp 2.600.000 (2,4%)</span>
+        </div>
+        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:4%; background:#b91c1c; height:100%; border-radius:4px;"></div></div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
+          <span>🟨 3. Biaya Kesekretariatan Panitia</span><span style="color:#b45309;">Rp 1.499.500 (1,4%)</span>
+        </div>
+        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:3%; background:#d97706; height:100%; border-radius:4px;"></div></div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
+          <span>🟦 4. Biaya Umum Lainnya 1</span><span style="color:#1d4ed8;">Rp 1.100.000 (1,0%)</span>
+        </div>
+        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:2.5%; background:#2563eb; height:100%; border-radius:4px;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 
 <section style="background:#064e3b; color:#fff; padding:28px 16px; border-radius:14px; text-align:center; margin:28px auto; max-width:880px; border:2px solid #d97706;">
   <div style="color:#fbbf24; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">ARSITEKTUR &amp; SISTEM DIGITAL PROPOSAL</div>
