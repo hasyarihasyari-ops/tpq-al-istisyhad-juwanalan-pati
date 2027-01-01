@@ -1,751 +1,1363 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proposal TPQ Al-Istisyhad - Masjid Nurul Falah Juwanalan Pati</title>
-<style>
-  :root {
-    --emerald: #064e3b; --emerald-mid: #047857; --emerald-soft: #ecfdf5;
-    --gold: #b45309; --gold-light: #d97706; --gold-soft: #fffbeb;
-    --cream: #faf8f5; --white: #ffffff; --text: #1f2937; --muted: #4b5563;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.65; font-size: 15px; }
-  .topbar { position: sticky; top: 0; z-index: 999; background: var(--emerald); color: #fff; padding: 10px 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.18); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-  .brand-mini { font-weight: 700; font-size: 13px; color: #fde68a; }
-  .nav-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  select.bab-select { padding: 7px 8px; border-radius: 6px; border: 1px solid #10b981; background: #065f46; color: #fff; font-size: 12.5px; max-width: 175px; cursor: pointer; }
-  .btn { padding: 7px 11px; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: #fff; }
-  .btn-wa { background: #16a34a; }
-  .btn-pdf { background: #d97706; }
-  .btn:active { transform: scale(0.97); }
-  .hero { background: linear-gradient(135deg, #022c22 0%, #064e3b 65%, #065f46 100%); color: #fff; padding: 28px 16px; text-align: center; border-bottom: 5px solid var(--gold-light); }
-  .badge { display: inline-block; background: rgba(217,119,6,0.25); border: 1px solid #fbbf24; color: #fde68a; padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 600; margin-bottom: 10px; }
-  .hero h1 { font-size: 22px; line-height: 1.25; margin-bottom: 6px; }
-  .hero h2 { font-size: 14.5px; font-weight: 400; color: #d1fae5; margin-bottom: 14px; }
-  .hero-quote { max-width: 700px; margin: 0 auto; font-style: italic; font-size: 13px; color: #fef3c7; background: rgba(0,0,0,0.25); padding: 10px 14px; border-radius: 8px; border-left: 3px solid #fbbf24; }
-  .container { max-width: 880px; margin: 16px auto; padding: 0 12px 40px; }
-  .bab-card { background: var(--white); border-radius: 12px; padding: 18px 16px; margin-bottom: 16px; border: 1px solid #e5e7eb; border-top: 4px solid var(--emerald-mid); box-shadow: 0 2px 6px rgba(0,0,0,0.04); scroll-margin-top: 68px; }
-  .bab-card.gold-accent { border-top-color: var(--gold-light); background: #fffdf9; }
-  .bab-title { color: var(--emerald); font-size: 16.5px; font-weight: 700; border-bottom: 2px solid var(--emerald-soft); padding-bottom: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .bab-tag { background: var(--emerald-soft); color: var(--emerald); font-size: 10.5px; padding: 2px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
-  h3 { font-size: 14.5px; color: var(--gold); margin: 12px 0 6px; }
-  p { margin-bottom: 9px; }
-  ul { margin: 6px 0 10px 20px; }
-  li { margin-bottom: 4px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin: 12px 0; }
-  .kpi-box { background: var(--emerald-soft); border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px; text-align: center; }
-  .kpi-box .num { font-size: 18px; font-weight: 800; color: var(--emerald); }
-  .kpi-box .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-  .table-wrap { width: 100%; overflow-x: auto; margin: 10px 0; border-radius: 8px; border: 1px solid #d1d5db; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 440px; }
-  th { background: var(--emerald); color: #fff; text-align: left; padding: 8px 10px; font-weight: 600; }
-  td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-  tr:nth-child(even) td { background: #f9fafb; }
-  .note-box { background: var(--gold-soft); border-left: 4px solid var(--gold-light); padding: 10px 12px; border-radius: 6px; font-size: 13px; margin: 10px 0; }
-  .media-box { text-align: center; margin: 12px 0; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px dashed #cbd5e1; }
-  .media-box img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-  .media-cap { font-size: 12px; color: var(--muted); margin-top: 6px; font-style: italic; }
-  .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-top: 18px; font-size: 13px; }
-  .ttd-space { height: 60px; }
-  @media (max-width: 600px) { .ttd-grid { grid-template-columns: 1fr; gap: 18px; } .ttd-space { height: 45px; } }
-  @media print {
-    @page { size: A4 portrait; margin: 14mm 12mm; }
-    body { background: #fff; font-size: 10.5pt; }
-    .topbar, .no-print { display: none !important; }
-    .hero { padding: 18px; background: #064e3b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .container { max-width: 100%; margin: 0; padding: 0; }
-    .bab-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; padding: 14px; }
-    th { background: #064e3b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPQ Al-Istisyhad — Masjid Nurul Falah Juwanalan Pati</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'LPMQ Isep Misbah';
+      src: local('LPMQ Isep Misbah'), local('LPMQ');
+      font-display: swap;
+    }
+
+    :root {
+      --emerald-950: #042f24;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-100: #fef3c7;
+      --gold-50: #fffbeb;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-cream: #fafaf7;
+      --white: #ffffff;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(6, 78, 59, 0.06);
+      --shadow-md: 0 8px 24px rgba(6, 78, 59, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--slate-900);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .arab {
+      font-family: 'LPMQ Isep Misbah', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      text-align: center;
+      font-size: 1.45rem;
+      line-height: 2.2;
+      color: var(--emerald-900);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* HEADER / HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 60%, var(--emerald-800) 100%);
+      color: var(--white);
+      padding: 28px 0 36px;
+      border-bottom: 4px solid var(--gold-400);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .badge-lembaga {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: var(--gold-100);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-mini {
+      background: rgba(255,255,255,0.14);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-mini:hover { background: rgba(255,255,255,0.24); }
+    .btn-mini.wa { background: #15803d; border-color: #22c55e; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+    .hero h1 span { color: var(--gold-400); }
+    .hero-sub {
+      color: #d1fae5;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .hero-meta span {
+      background: rgba(0,0,0,0.25);
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-photo-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-photo-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+    .hero-photo-caption {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* GERBANG 2 KAMAR BESAR */
+    .gate-wrapper {
+      margin-top: -22px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 10;
+    }
+    .gate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .kamar-btn {
+      background: var(--white);
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kamar-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald-700);
+    }
+    .kamar-btn.active-lpj {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border-color: var(--gold-500);
+      box-shadow: 0 10px 28px rgba(217, 119, 6, 0.18);
+    }
+    .kamar-btn.active-prop {
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+      border-color: var(--emerald-700);
+      box-shadow: 0 10px 28px rgba(4, 120, 87, 0.18);
+    }
+    .kamar-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .kamar-tag.lpj { background: var(--gold-100); color: var(--gold-600); }
+    .kamar-tag.prop { background: var(--emerald-100); color: var(--emerald-900); }
+    .kamar-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kamar-desc {
+      font-size: 0.84rem;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+    .kamar-status {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+    }
+
+    /* PANEL KONTEN KAMAR */
+    .kamar-panel { display: none; padding-bottom: 48px; }
+    .kamar-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-head {
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-head h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+    }
+    .pill-info {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid var(--emerald-100);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pill-info.gold {
+      background: var(--gold-50);
+      color: var(--gold-600);
+      border-color: var(--gold-100);
+    }
+
+    /* VIDEO FINAL & GALERI 8 MINGGU */
+    .final-media-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .media-box {
+      background: var(--slate-100);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .media-box video, .media-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .media-placeholder {
+      padding: 24px 18px;
+      text-align: center;
+      color: var(--slate-600);
+    }
+    .media-placeholder strong { display: block; color: var(--slate-900); margin-bottom: 4px; font-size: 0.95rem; }
+    .media-placeholder code {
+      background: var(--white);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-200);
+      font-size: 0.78rem;
+      color: var(--emerald-800);
+    }
+
+    .week-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .week-tab {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .week-tab.active {
+      background: var(--emerald-800);
+      color: var(--white);
+      border-color: var(--emerald-900);
+    }
+    .week-viewer {
+      background: var(--bg-cream);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .week-viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .week-media-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    /* BAGAN STRUKTUR ORGANISASI PANITIA PEMBANGUNAN */
+    .org-chart {
+      overflow-x: auto;
+      padding: 10px 4px 18px;
+    }
+    .org-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 760px;
+    }
+    .org-node {
+      background: var(--white);
+      border: 2px solid var(--emerald-700);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      max-width: 340px;
+    }
+    .org-node.top {
+      background: var(--emerald-900);
+      color: var(--white);
+      border-color: var(--gold-400);
+    }
+    .org-node.top .org-role { color: var(--gold-400); }
+    .org-node.gold {
+      background: var(--gold-50);
+      border-color: var(--gold-500);
+    }
+    .org-role {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald-700);
+      margin-bottom: 3px;
+    }
+    .org-names {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .org-line-v {
+      width: 2px;
+      height: 20px;
+      background: var(--emerald-700);
+    }
+    .org-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      position: relative;
+      padding-top: 16px;
+      width: 100%;
+      max-width: 740px;
+    }
+    .org-row-2::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: var(--emerald-700);
+    }
+    .org-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .org-branch::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      width: 2px;
+      height: 16px;
+      background: var(--emerald-700);
+    }
+    .org-seksi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      width: 100%;
+      padding-top: 18px;
+      position: relative;
+    }
+    .org-seksi-grid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: var(--emerald-700);
+    }
+    .seksi-card {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--emerald-700);
+      border-radius: 12px;
+      padding: 10px 11px;
+      position: relative;
+    }
+    .seksi-card::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      width: 2px;
+      height: 18px;
+      background: var(--emerald-700);
+    }
+    .seksi-title {
+      background: var(--emerald-800);
+      color: var(--white);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+    }
+    .seksi-list {
+      list-style: none;
+      font-size: 0.76rem;
+      color: var(--slate-800);
+      line-height: 1.5;
+    }
+    .seksi-list li {
+      padding: 2px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .seksi-list li:last-child { border-bottom: none; }
+
+    /* DONASI & KEUANGAN */
+    .donasi-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .qris-box {
+      background: var(--white);
+      border: 2px solid var(--emerald-700);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+    .qris-box img {
+      max-width: 210px;
+      width: 100%;
+      border-radius: 8px;
+      margin: 6px auto;
+      display: block;
+    }
+    .rek-card {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .rek-number {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+      letter-spacing: 0.04em;
+    }
+
+    /* NAVIGASI BAB PROPOSAL */
+    .bab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--white);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 18px;
+    }
+    .bab-nav a {
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--emerald-900);
+      background: var(--emerald-50);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--emerald-100);
+    }
+    .bab-nav a:hover { background: var(--emerald-800); color: var(--white); }
+
+    .bab-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      border: 1px solid var(--slate-200);
+      border-top: 5px solid var(--emerald-700);
+      box-shadow: var(--shadow-sm);
+    }
+    .bab-card.tint-emerald { background: #f6fdf9; border-top-color: #047857; }
+    .bab-card.tint-gold { background: #fffdf5; border-top-color: #d97706; }
+    .bab-card.tint-sky { background: #f5faff; border-top-color: #0369a1; }
+    .bab-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--emerald-950);
+      margin-bottom: 10px;
+    }
+    .bab-card p, .bab-card li {
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+    .bab-card ul { padding-left: 18px; }
+
+    /* TABEL UMUM & RAB EXCEL V2 */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--emerald-900);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:nth-child(even) td { background: rgba(241, 245, 249, 0.55); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .prio-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .prio-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+    .prio-box.p1 { border-left: 5px solid #dc2626; background: #fef2f2; }
+    .prio-box.p2 { border-left: 5px solid #d97706; background: #fffbeb; }
+    .prio-box.p3 { border-left: 5px solid #0284c7; background: #f0f9ff; }
+    .prio-box.tot { border-left: 5px solid var(--emerald-800); background: var(--emerald-50); }
+    .prio-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .prio-val { font-size: 1.05rem; font-weight: 800; color: var(--slate-900); margin-top: 2px; }
+    .prio-sub { font-size: 0.74rem; color: var(--slate-600); }
+
+    .badge-prio {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-p1 { background: #fee2e2; color: #b91c1c; }
+    .badge-p2 { background: #fef3c7; color: #b45309; }
+    .badge-p3 { background: #e0f2fe; color: #0369a1; }
+
+    .btn-accordion {
+      width: 100%;
+      background: var(--emerald-900);
+      color: var(--white);
+      border: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .btn-accordion:hover { background: var(--emerald-800); }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--emerald-800); color: var(--white); border-color: var(--emerald-800); }
+
+    /* FOOTER & SIGNATURE LOGO HA */
+    footer {
+      background: var(--emerald-950);
+      color: #cbd5e1;
+      padding: 26px 0;
+      font-size: 0.82rem;
+      border-top: 4px solid var(--gold-400);
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .ha-sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255,255,255,0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .ha-sign img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+    @media (max-width: 820px) {
+      .hero-grid, .gate-grid, .final-media-grid, .week-media-pair, .donasi-grid {
+        grid-template-columns: 1fr;
+      }
+      .prio-summary-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      .hero-actions, .gate-wrapper, .bab-nav, .week-tabs, .filter-bar, .btn-accordion { display: none !important; }
+      .kamar-panel { display: block !important; }
+      body { background: #fff; }
+      .section-card, .bab-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
-<nav class="topbar no-print">
-  <div class="brand-mini">TPQ AL-ISTISYHAD • JUWANALAN PATI</div>
-  <div class="nav-controls">
-    <select id="babNav" class="bab-select">
-      <option value="">-- Lompat ke Bab --</option>
-      <option value="ringkasan">Ringkasan Eksekutif</option>
-      <option value="galeri">Foto Gedung TPQ</option>
-      <option value="pengantar">Kata Pengantar</option>
-      <option value="bab1">Bab I: Pendahuluan</option>
-      <option value="bab2">Bab II: Identitas, Visi & Misi</option>
-      <option value="bab3">Bab III: Organisasi & Tata Kelola</option>
-      <option value="bab4">Bab IV: Kurikulum & Mulok Jawa</option>
-      <option value="bab5">Bab V: Metode, Jadwal & Evaluasi</option>
-      <option value="bab6">Bab VI: Dewan Asatidz</option>
-      <option value="bab7">Bab VII: Santri & Wali</option>
-      <option value="bab8">Bab VIII: Administrasi & Visual</option>
-      <option value="bab9">Bab IX: Keuangan & RAB</option>
-      <option value="bab10">Bab X: Sarpras & Keamanan</option>
-      <option value="bab11">Bab XI: Program Unggulan</option>
-      <option value="bab12">Bab XII: Roadmap & KPI</option>
-      <option value="bab13">Bab XIII: Kendala & Solusi</option>
-      <option value="bab14">Bab XIV: Penutup & Pengesahan</option>
-      <option value="lampiran">Lampiran & QRIS Donasi</option>
-    </select>
-            <a href="#galeri-progres" class="btn" style="background:#0284c7; color:#ffffff; text-decoration:none; display:inline-flex; align-items:center;">Foto Pembangunan</a>
-    <a href="#lpj-keuangan" class="btn" style="background:#f59e0b; color:#064e3b; font-weight:700; text-decoration:none; display:inline-flex; align-items:center;">LPJ Keuangan</a>
-
-
-  <button type="button" class="btn btn-wa" onclick="window.open('https://' + 'wa.me/' + '62811304851' + '?text=' + encodeURIComponent('Assalamu\'alaikum Mbah HA, saya ingin bertanya terkait TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan Pati.'), '_blank')">Hubungi TPQ</button>
-  </div>
-</nav>
-<header class="hero">
-  <div class="badge">DOKUMEN INDUK PENDIRIAN & OPERASIONAL LEMBAGA</div>
-  <h1>PROPOSAL PENDIRIAN & PENGEMBANGAN<br>TPQ AL-ISTISYHAD</h1>
-  <h2>Masjid Nurul Falah — Desa Juwanalan, Kec. Pati, Kab. Pati, Jawa Tengah</h2>
-  <div class="hero-quote">“Gedung yang selesai adalah amanah; menghidupkannya dengan kurikulum yang terukur, guru yang dihargai, dan tata kelola yang tertib adalah tugas mulia kita bersama.”</div>
-</header>
-<main class="container">
-<section id="ringkasan" class="bab-card gold-accent">
-  <div class="bab-title"><span class="bab-tag">Ikhtisar</span> RINGKASAN EKSEKUTIF & DASHBOARD AWAL</div>
-  <p>TPQ Al-Istisyhad dirancang sebagai lembaga pendidikan Al-Qur’an berbasis masjid yang memadukan pembelajaran terstruktur, pembinaan akhlak, pelestarian adab Islami-Jawa, dan tata kelola keuangan yang transparan.</p>
-  <div class="kpi-grid">
-    <div class="kpi-box"><div class="num">30 Santri</div><div class="lbl">Target Pembukaan Awal</div></div>
-    <div class="kpi-box"><div class="num">3 Guru</div><div class="lbl">Rasio Awal 1 : 10</div></div>
-    <div class="kpi-box"><div class="num">Rp20.000</div><div class="lbl">Infak Pendidikan / Bulan</div></div>
-    <div class="kpi-box"><div class="num">Rp600.000</div><div class="lbl">Estimasi Kas / Bulan</div></div>
-  </div>
-  <p>Alokasi anggaran bulanan awal: <strong>Bisyaroh 3 guru Rp300.000</strong> (3 × Rp100.000), <strong>operasional rutin Rp150.000</strong> (ATK Rp80.000, listrik/air Rp40.000, kebersihan Rp30.000), dan <strong>cadangan/beasiswa Rp150.000</strong>.</p>
-</section>
-<section id="galeri" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Visual</span> RANCANGAN & PROGRES GEDUNG TPQ AL-ISTISYHAD</div>
-  <div class="media-box">
-    <img src="gedung-tpq.jpg" alt="Gedung TPQ Al-Istisyhad Masjid Nurul Falah" onerror="this.style.display='none';this.nextElementSibling.innerText='(Slot Foto Gedung: Unggah file gedung-tpq.jpg ke GitHub untuk menampilkan foto bangunan di sini)'">
-    <div class="media-cap">Tampak Depan Gedung Baru TPQ Al-Istisyhad — Komplek Masjid Nurul Falah, Juwanalan, Pati</div>
-  </div>
-</section>
-<section id="pengantar" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Pengantar</span> KATA PENGANTAR</div>
-  <p><em>Assalamu'alaikum warahmatullahi wabarakatuh.</em></p>
-  <p>Puji syukur ke hadirat Allah SWT, pembangunan fisik gedung baru <strong>TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati</strong> telah mendekati penyelesaian akhir. Gedung yang representatif adalah awal, bukan akhir. Faktor utama yang menentukan hidup dan berkembangnya sebuah lembaga pendidikan adalah kurikulum yang terarah, guru yang dihormati dan dihargai, pengelolaan administrasi yang tertib, serta kepercayaan penuh dari wali santri dan para donatur.</p>
-</section>
-<section id="bab1" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab I</span> PENDAHULUAN & LATAR BELAKANG</div>
-  <p>Anak-anak di lingkungan Desa Juwanalan dan sekitarnya membutuhkan layanan pendidikan Al-Qur’an yang dekat, aman, tertib, dan menyenangkan. Kehadiran gedung TPQ Al-Istisyhad di lingkungan Masjid Nurul Falah menjadi momentum untuk meningkatkan kegiatan mengaji tradisional menjadi layanan pendidikan yang terukur dan akuntabel.</p>
-</section>
-<section id="bab2" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab II</span> IDENTITAS, VISI, MISI & NILAI BUDAYA</div>
-  <ul>
-    <li><strong>Nama Lembaga:</strong> Taman Pendidikan Al-Qur’an (TPQ) Al-Istisyhad — Naungan Takmir Masjid Nurul Falah (Ketua Takmir: Bpk. Mudhofar)</li>
-    <li><strong>Alamat & Jadwal:</strong> Desa Juwanalan, Kec. Pati, Kab. Pati • Senin – Jumat, pukul 15.30 – 17.00 WIB</li>
-    <li><strong>Visi:</strong> <em>“Terwujudnya generasi Qur’ani di lingkungan Juwanalan dan sekitarnya yang fasih membaca Al-Qur’an, berakhlak mulia, berkarakter santun khas Islami-Jawa, cinta masjid, dan siap menghadapi tantangan zaman.”</em></li>
-    <li><strong>5 Nilai Budaya:</strong> Qur’ani • Amanah • Tertib • Santun (Unggah-ungguh) • Guyub</li>
-  </ul>
-</section>
-<section id="bab3" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab III</span> ORGANISASI & TATA KELOLA</div>
-  <p>Panitia Pembangunan bersifat sementara hingga LPJ fisik selesai. Operasional pendidikan dijalankan oleh <strong>Pengelola Tetap TPQ Al-Istisyhad</strong> (masa bakti 3 tahun) dipimpin Kepala TPQ <strong>Fulan Bin Fulan (atau Kepala TPQ akan ditetapkan Resmi)</strong> berdasarkan <strong>SK No. 01/HA-TPQI/2027</strong>.</p>
-  <div class="table-wrap"><table>
-    <tr><th>Posisi</th><th>Tanggung Jawab Utama</th></tr>
-    <tr><td><strong>Penasehat/Pembina</strong></td><td>Ketua Takmir Masjid Nurul Falah & Ketua RW 05 Juwanalan.</td></tr>
-    <tr><td><strong>Kepala TPQ</strong></td><td>Fulan Bin Fulan (atau Kepala TPQ akan ditetapkan Resmi); memimpin operasional, membina guru, dan menjaga mutu.</td></tr>
-    <tr><td><strong>Sekretaris</strong></td><td>Data induk santri, presensi, surat-menyurat, dan notulensi rapat.</td></tr>
-    <tr><td><strong>Bendahara</strong></td><td>Mengelola kas TPQ terpisah dari kas pembangunan & masjid, serta menyalurkan bisyaroh.</td></tr>
-    <tr><td><strong>Koord. Kurikulum</strong></td><td>Placement test, pembagian kelas, jadwal, silabus, dan evaluasi semester.</td></tr>
-    <tr><td><strong>Dewan Asatidz</strong></td><td>Mengajar sesuai jadwal, mengisi kartu prestasi harian, dan membina adab.</td></tr>
-    <tr><td><strong>Humas & Sarana</strong></td><td>Komunikasi grup wali santri, publikasi kegiatan, kebersihan, dan inventaris gedung.</td></tr>
-  </table></div>
-</section>
-<section id="bab4" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab IV</span> KURIKULUM & MUATAN LOKAL ISLAMI-JAWA</div>
-  <p>Penempatan santri berdasarkan pemetaan kemampuan awal (<em>placement test</em>), dengan kenaikan jilid secara individual.</p>
-  <div class="table-wrap"><table>
-    <tr><th>Jenjang</th><th>Usia</th><th>Materi Utama</th><th>Target Capaian</th></tr>
-    <tr><td><strong>Pra-TPQ</strong></td><td>4–6 th</td><td>Huruf hijaiyah, harakat, doa pendek, adab & lagu Islami.</td><td>Mengenal huruf hijaiyah, hafal doa dasar & salam.</td></tr>
-    <tr><td><strong>TPQ Dasar</strong></td><td>7–9 th</td><td>Iqra’/Yanbu’a, makhraj dasar, surat pendek, wudu & salat.</td><td>Menyelesaikan jilid bertahap & bacaan salat.</td></tr>
-    <tr><td><strong>TPQ Lanjutan</strong></td><td>10–12 th</td><td>Tilawah, tajwid praktis, hafalan, akhlak & sejarah Islam.</td><td>Membaca lancar bertajwid & ibadah mandiri.</td></tr>
-    <tr><td><strong>Tahfidz/Remaja</strong></td><td>12+ th</td><td>Tahfidz Juz 30, fikih remaja, adzan/iqamah & kepemimpinan.</td><td>Target hafalan individual & kader remaja masjid.</td></tr>
-  </table></div>
-  <p><strong>Muatan Lokal Islami-Jawa:</strong> Unggah-ungguh, hormat orang tua & guru, tembang dolanan Islami, serta adab sowan.</p>
-</section>
-<section id="bab5" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab V</span> METODE, JADWAL HARIAN & EVALUASI</div>
-  <p>Model pembelajaran memadukan klasikal dan simak-baca privat (rasio awal 1:10). Jadwal: <strong>Senin–Jumat pukul 15.30–17.00 WIB</strong> (15 menit pembukaan klasikal, 45 menit setoran baca privat, 15 menit materi penunjang, 15 menit praktik wudu/salat & penutup).</p>
-</section>
-<section id="bab6" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab VI</span> DEWAN ASATIDZ & PEMBINAAN MUTU</div>
-  <p>Guru wajib fasih & tartil membaca Al-Qur’an, berakhlak karimah, mengisi kartu prestasi tiap pertemuan, serta mendapatkan bisyaroh tepat waktu dan pembinaan tahsin/metodologi minimal 1 kali/bulan.</p>
-</section>
-<section id="bab7" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab VII</span> SANTRI, KEMITRAAN WALI & TATA TERTIB</div>
-  <p>Setiap santri mendapat NIS dan Kartu Prestasi. Pembinaan disiplin <strong>tanpa kekerasan fisik maupun verbal</strong>. Wali santri bermitra melalui antar-jemput tepat waktu, pendampingan <em>muraja’ah</em> 10 menit/hari di rumah, infak syahriah tepat waktu, dan pertemuan wali triwulanan.</p>
-</section>
-<section id="bab8" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab VIII</span> ADMINISTRASI SEMI-MODERN & IDENTITAS VISUAL</div>
-  <p>8 perangkat wajib: Buku Induk Santri, Presensi Santri & Guru, Kartu Prestasi Harian, Rapor Semester, Buku Kas Keuangan, Arsip Surat & Notulen, Buku Inventaris, dan Dokumentasi Kegiatan. Database dicadangkan di Microsoft Excel & Google Drive.</p>
-</section>
-<section id="bab9" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab IX</span> KEUANGAN, RAB AWAL & SIMULASI</div>
-  <div class="table-wrap"><table>
-    <tr><th>Komponen Anggaran Bulanan</th><th>Perhitungan</th><th>Nilai (Rp/Bl)</th></tr>
-    <tr><td><strong>Penerimaan Infak Pendidikan</strong></td><td>30 santri × Rp20.000</td><td><strong>Rp600.000</strong></td></tr>
-    <tr><td>Bisyaroh Guru</td><td>3 guru × Rp100.000</td><td>Rp300.000</td></tr>
-    <tr><td>ATK & Bahan Ajar</td><td>Anggaran bulanan</td><td>Rp80.000</td></tr>
-    <tr><td>Listrik & Air</td><td>Anggaran bulanan</td><td>Rp40.000</td></tr>
-    <tr><td>Kebersihan & Perlengkapan</td><td>Anggaran bulanan</td><td>Rp30.000</td></tr>
-    <tr><td>Cadangan / Beasiswa Yatim-Dhuafa</td><td>Sisa terencana</td><td>Rp150.000</td></tr>
-  </table></div>
-  <p><strong>Titik Impas & Pertumbuhan:</strong> Titik impas Rp450.000/bulan (23 santri membayar penuh). Skenario berkembang: 45 santri (Rp900.000, 4 guru) dan optimistis 60 santri (Rp1.200.000, 5 guru). Kas TPQ dipisah dari kas pembangunan & masjid dengan laporan 1 lembar per bulan.</p>
-</section>
-<section id="bab10" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab X</span> SARANA PRASARANA, KEAMANAN & KESEHATAN</div>
-  <p>Ruang belajar bersih, terang, ventilasi baik, papan tulis, rak buku, alas duduk aman, toilet/tempat wudu bersih, kotak P3K, serta pemeriksaan rutin kelistrikan dan keamanan area antar-jemput.</p>
-</section>
-<section id="bab11" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab XI</span> PROGRAM UNGGULAN & KALENDER PENDIDIKAN</div>
-  <p><strong>6 Program Unggulan:</strong> Jumat Berkah, Tahfidz Ceria, Parenting Wali Santri (triwulan), Festival Anak Sholeh, Ramadhan Mini Camp, dan Haflah/Wisuda Santri hemat biaya.</p>
-</section>
-<section id="bab12" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab XII</span> RENCANA IMPLEMENTASI, KPI & ROADMAP 5 TAHUN</div>
-  <p><strong>Rencana 90 Hari:</strong> Hari 1–14 (LPJ Panitia, SK Pengelola, rekrut 3 guru) → Hari 15–30 (Pendaftaran & placement test 30 santri) → Hari 31–60 (Pembelajaran & kartu prestasi aktif) → Hari 61–90 (Evaluasi mutu, laporan kas & pertemuan wali perdana).</p>
-  <p><strong>KPI Tahun 1:</strong> Kehadiran ≥90%, capaian jilid ≥85%, hafalan ≥80%, adab ≥90%, kepuasan wali ≥90%, laporan keuangan 100% tepat waktu. <strong>Indeks Kesiapan Rancangan: 80/100</strong>.</p>
-  <p><strong>Roadmap 5 Tahun:</strong> Tahun 1 (Fondasi) → Tahun 2 (Wisuda perdana) → Tahun 3 (Kelas Tahfidz & Madin) → Tahun 4 (Perpustakaan mini & sertifikasi guru) → Tahun 5 (Lembaga rujukan Kec. Pati).</p>
-</section>
-<section id="bab13" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab XIII</span> ANALISIS KENDALA & STRATEGI SOLUSI</div>
-  <p>Antisipasi retensi guru (rekrut alumni pesantren/madrasah & bisyaroh tepat waktu), infak terlambat (pengingat WA santun, QRIS resmi & beasiswa yatim-dhuafa), perbedaan kemampuan (placement test), serta konsistensi administrasi (format Excel baku & backup Google Drive).</p>
-</section>
-<section id="bab14" class="bab-card">
-  <div class="bab-title"><span class="bab-tag">Bab XIV</span> PENUTUP & LEMBAR PENGESAHAN RESMI</div>
-  <p>Proposal ini menjadi pedoman awal pendirian dan pengembangan TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati. Semoga setiap ikhtiar menjadi amal jariyah. <em>Amin ya Rabbal ‘alamin.</em></p>
-  <p style="text-align:right;margin-top:12px;">Juwanalan, .................................... 2027</p>
-  <div class="ttd-grid">
-    <div>Mengetahui,<br><strong>Ketua Takmir Masjid Nurul Falah</strong><div class="ttd-space"></div><strong>Bp. Mudhofar</strong></div>
-    <div>Kepala TPQ Al-Istisyhad,<br><strong>SK No. 01/HA-TPQI/2027</strong><div class="ttd-space"></div><strong>Fulan Bin Fulan (atau Kepala TPQ akan ditetapkan Resmi)</strong></div>
-    <div>Menyetujui,<br><strong>Perwakilan Panitia &amp; Wali</strong><div class="ttd-space"></div><strong>(................................)</strong></div>
-  </div>
-</section>
-<section id="lampiran" class="bab-card gold-accent">
-  <div class="bab-title"><span class="bab-tag">Lampiran</span> PANITIA PEMBANGUNAN &amp; KANAL DONASI RESMI (QRIS BNI)</div>
-  <p><strong>Susunan Panitia Pembangunan (Masih Berjalan):</strong> Pelindung: Bpk. Suharto (Ketua RW 5) • Penasehat: Bpk. Mudhofar (Ketua Ta’mir), Bpk. Jamal, Bpk. Mukharom, Bpk. Bambang Budilaksono • Pengawas: Bpk. Suyuti, Bpk. Parimin, Bpk. Handi • Ketua: Bpk. Pramono • Wakil Ketua: Bpk. Hariyono • Sekretaris: Bpk. Lilik, Bpk. Hasan • Bendahara: Bpk. Busono, Bpk. Adli • Koord. Seksi: Dana (Ketua RT 01–11), Humas (Bpk. Jaenal dkk.), Umum (Bpk. Wiji dkk.), Konsumsi (Ibu Niftah dkk.), Keamanan (Bpk. Agung Subagyo dkk.).</p>
-  <div class="note-box">
-    <ul>
-      <li><strong>Transfer Bank BNI:</strong> No. Rekening <strong>2148970851</strong> a.n. <strong>Moh Adli Ramon</strong></li>
-      <li><strong>QRIS BNI Merchant:</strong> Sekolah TPQ Al Istisyhad — NMID: <strong>ID1026658305382</strong></li>
-      <li><strong>Konfirmasi WhatsApp:</strong> Bp. Pramono (Ketua Panitia TPQ) (<strong>0856-4083-2917</strong>) | Bp. Moh Adli Ramon (Bendahara Panitia TPQ) (<strong>0812-1512-0059</strong>)</li>
-    </ul>
-  </div>
-  <div class="media-box">
-    <img src="qris-tpq.jpg" alt="QRIS BNI Sekolah TPQ Al Istisyhad" style="max-width:340px;" onerror="this.style.display='none';this.nextElementSibling.innerText='(Slot QRIS BNI: Unggah file qris-tpq.jpg ke GitHub untuk menampilkan kode QRIS di sini)'">
-    <div class="media-cap">Scan QRIS BNI: Sekolah TPQ Al Istisyhad (NMID: ID1026658305382)</div>
-  </div>
-</section>
-</main>
-<script>
-document.addEventListener("DOMContentLoaded", function(){
-  const nav = document.getElementById("babNav");
-  if(nav){
-    nav.addEventListener("change", function(){
-      if(this.value){
-        const el = document.getElementById(this.value);
-        if(el) el.scrollIntoView({behavior: "smooth"});
-      }
-    });
-  }
-  const btnWa = document.getElementById("btnWa");
-  if(btnWa){
-    btnWa.addEventListener("click", function(){
-      const t = encodeURIComponent("Assalamu'alaikum. Berikut Proposal Induk Pendirian & Pengembangan TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati: " + window.location.href);
-      window.open("https://wa.me" + t, "_blank");
-    });
-  }
-  const btnPdf = document.getElementById("btnPdf");
-  if(btnPdf){
-    btnPdf.addEventListener("click", function(){
-      window.print();
-    });
-  }
-});
-</script>
- <style>
-  @import url('https://googleapis.com');
-  .arab-lpmq {
-    font-family: 'LPMQ Isep Misbah', 'LPMQ', 'Noto Naskh Arabic', serif;
-    direction: rtl;
-    line-height: 1.9;
-  }
-/* Warna Lembut & Judul Tegas Tahap 1: Pengantar, Bab I, Bab II */
-#pengantar {
-  background: #ecfdf5 !important;
-  border-top: 5px solid #065f46 !important;
-}
-#pengantar .bab-title {
-  color: #064e3b !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#pengantar .bab-tag {
-  background: #065f46 !important;
-  color: #ffffff !important;
-}
-
-#bab1 {
-  background: #eff6ff !important;
-  border-top: 5px solid #1e40af !important;
-}
-#bab1 .bab-title {
-  color: #1e3a8a !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab1 .bab-tag {
-  background: #1e40af !important;
-  color: #ffffff !important;
-}
-
-#bab2 {
-  background: #fffbeb !important;
-  border-top: 5px solid #b45309 !important;
-}
-#bab2 .bab-title {
-  color: #78350f !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab2 .bab-tag {
-  background: #b45309 !important;
-  color: #ffffff !important;
-}
-/* Warna Lembut & Judul Tegas Tahap 2: Bab III, IV, V, VI */
-#bab3 {
-  background: #f5f3ff !important;
-  border-top: 5px solid #6d28d9 !important;
-}
-#bab3 .bab-title {
-  color: #4c1d95 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab3 .bab-tag {
-  background: #6d28d9 !important;
-  color: #ffffff !important;
-}
-
-#bab4 {
-  background: #f0fdfa !important;
-  border-top: 5px solid #0f766e !important;
-}
-#bab4 .bab-title {
-  color: #134e4a !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab4 .bab-tag {
-  background: #0f766e !important;
-  color: #ffffff !important;
-}
-
-#bab5 {
-  background: #fff7ed !important;
-  border-top: 5px solid #c2410c !important;
-}
-#bab5 .bab-title {
-  color: #7c2d12 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab5 .bab-tag {
-  background: #c2410c !important;
-  color: #ffffff !important;
-}
-
-#bab6 {
-  background: #eef2ff !important;
-  border-top: 5px solid #4338ca !important;
-}
-#bab6 .bab-title {
-  color: #312e81 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab6 .bab-tag {
-  background: #4338ca !important;
-  color: #ffffff !important;
-}
-/* Warna Lembut & Judul Tegas Tahap 3: Bab VII sampai Lampiran */
-#bab7 {
-  background: #fff1f2 !important;
-  border-top: 5px solid #be123c !important;
-}
-#bab7 .bab-title {
-  color: #881337 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab7 .bab-tag {
-  background: #be123c !important;
-  color: #ffffff !important;
-}
-
-#bab8 {
-  background: #ecfeff !important;
-  border-top: 5px solid #0e7490 !important;
-}
-#bab8 .bab-title {
-  color: #164e63 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab8 .bab-tag {
-  background: #0e7490 !important;
-  color: #ffffff !important;
-}
-
-#bab9 {
-  background: #f7fee7 !important;
-  border-top: 5px solid #4d7c0f !important;
-}
-#bab9 .bab-title {
-  color: #365314 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab9 .bab-tag {
-  background: #4d7c0f !important;
-  color: #ffffff !important;
-}
-
-#bab10 {
-  background: #fefce8 !important;
-  border-top: 5px solid #a16207 !important;
-}
-#bab10 .bab-title {
-  color: #713f12 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab10 .bab-tag {
-  background: #a16207 !important;
-  color: #ffffff !important;
-}
-
-#bab11 {
-  background: #fdf2f8 !important;
-  border-top: 5px solid #a21caf !important;
-}
-#bab11 .bab-title {
-  color: #701a75 !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab11 .bab-tag {
-  background: #a21caf !important;
-  color: #ffffff !important;
-}
-
-#bab12 {
-  background: #f1f5f9 !important;
-  border-top: 5px solid #334155 !important;
-}
-#bab12 .bab-title {
-  color: #0f172a !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab12 .bab-tag {
-  background: #334155 !important;
-  color: #ffffff !important;
-}
-
-#bab13, #penutup {
-  background: #ecfdf5 !important;
-  border-top: 5px solid #065f46 !important;
-}
-#bab13 .bab-title, #penutup .bab-title {
-  color: #064e3b !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#bab13 .bab-tag, #penutup .bab-tag {
-  background: #065f46 !important;
-  color: #ffffff !important;
-}
-
-#lampiran {
-  background: #fffbeb !important;
-  border-top: 5px solid #b45309 !important;
-}
-#lampiran .bab-title {
-  color: #78350f !important;
-  font-size: 17.5px !important;
-  font-weight: 800 !important;
-}
-#lampiran .bab-tag {
-  background: #b45309 !important;
-  color: #ffffff !important;
-}
-
-
-</style>
-<section id="galeri-progres" class="bab-card" style="background:#f8fafc !important; border-top:5px solid #0284c7 !important; margin:24px auto; max-width:880px;">
-  <div class="bab-title" style="color:#0369a1 !important; font-size:17.5px !important; font-weight:800 !important;">
-    <span class="bab-tag" style="background:#0284c7 !important; color:#ffffff !important;">Dokumentasi</span> REKAM JEJAK &amp; PROGRES HARIAN PEMBANGUNAN
-  </div>
-  <p style="font-size:13.5px; color:#334155; margin-bottom:10px;">Catatan visual perkembangan fisik gedung TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati.</p>
-  <div style="background:#e0f2fe; border-left:4px solid #0284c7; padding:9px 12px; border-radius:6px; font-size:13px; color:#0c4a6e; margin-bottom:18px;">
-    <strong>Status &amp; Target Penyelesaian:</strong> Pembangunan fisik terus berjalan bertahap dan direncanakan rampung sekitar <strong>2–3 minggu ke depan</strong>.
-  </div>
-
-  <!-- BAGIAN 1: FOTO PROGRES HARIAN -->
-  <h4 style="color:#0f172a; margin:12px 0 10px; font-size:15px;">1. Dokumentasi Foto Progres Per Hari</h4>
-  <!-- Awal Kerja Panitia: Pemasangan Banner Pembangunan TPQ -->
-<div style="max-width:480px; margin:0 auto 22px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-  <img src="foto-pasang-banner1.jpg" alt="Awal Kerja Panitia: Pemasangan Banner Pembangunan TPQ di Depan Masjid (1)" style="width:100%; max-height:280px; object-fit:cover; display:block;">
-  <div style="padding:12px 14px;">
-    <div style="font-size:12px; font-weight:700; color:#0284c7;">AWAL KERJA PANITIA • PEMASANGAN BANNER (1)</div>
-    <div style="font-size:13.5px; color:#1e293b; margin-top:4px;">Keterangan: Dokumentasi awal kerja Panitia memasang banner Pembangunan TPQ Al-Istisyhad di depan Masjid Nurul Falah.</div>
-  </div>
-</div>
-
-<div style="max-width:480px; margin:0 auto 22px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-  <img src="foto-pasang-banner2.jpg" alt="Awal Kerja Panitia: Pemasangan Banner Pembangunan TPQ di Depan Masjid (2)" style="width:100%; max-height:280px; object-fit:cover; display:block;">
-  <div style="padding:12px 14px;">
-    <div style="font-size:12px; font-weight:700; color:#0284c7;">AWAL KERJA PANITIA • PEMASANGAN BANNER (2)</div>
-    <div style="font-size:13.5px; color:#1e293b; margin-top:4px;">Keterangan: Dokumentasi pemasangan banner informasi &amp; donasi pembangunan TPQ Al-Istisyhad di depan Masjid Nurul Falah.</div>
-  </div>
-</div>
-
-  <div style="max-width:480px; margin:0 auto 22px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-    <img src="foto-hari07-30112026.jpg" alt="Progres Hari Kerja ke-07 (30 November 2026)" style="width:100%; max-height:280px; object-fit:cover; display:block;">
-    <div style="padding:12px 14px;">
-      <div style="font-size:12px; font-weight:700; color:#0284c7;">HARI KERJA KE-07 • TANGGAL: 30 NOVEMBER 2026</div>
-      <div style="font-size:13.5px; color:#1e293b; margin-top:4px;">Keterangan: Dokumentasi pekerjaan fisik tahap awal pembangunan TPQ Al-Istisyhad.</div>
-    </div>
-  </div>
-
-  
-   <!-- BAGIAN 2: VIDEO SINGKAT PROGRES -->
-  <h4 style="color:#0f172a; margin:12px 0 10px; font-size:15px;">2. Video Singkat Kondisi Lapangan</h4>
-  <div style="max-width:480px; margin:0 auto; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; padding:10px; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-    <video controls playsinline preload="auto" style="width:100%; border-radius:8px; background:#000;">
-      <source src="video-hari24-19122026.mp4" type="video/mp4">
-      Browser Anda tidak mendukung pemutar video.
-    </video>
-    <div style="font-size:12px; font-weight:700; color:#0284c7; margin-top:8px;">HARI KERJA KE-24 • TANGGAL: 19 DESEMBER 2026</div>
-    <div style="font-size:13px; color:#1e293b; margin-top:2px;">Tinjauan visual kondisi dan progres pembangunan gedung TPQ Al-Istisyhad.</div>
-    <div style="margin-top:8px;">
-      <a href="video-hari24-19122026.mp4" target="_blank" rel="noopener" style="font-size:12px; color:#0369a1; font-weight:700; text-decoration:underline;">Buka / Unduh Video Langsung</a>
-    </div>
-  </div>
-</section>
-  <!-- WADAH LAPORAN KEUANGAN DIGITAL PEMBANGUNAN TPQ -->
-<div id="lpj-keuangan" style="background:#fffdf9; border:2px solid #d4af37; border-radius:14px; padding:20px; margin:24px 0 8px; box-shadow:0 4px 14px rgba(0,0,0,0.06); font-family:system-ui,-apple-system,sans-serif; text-align:left;">
-  <div style="text-align:center; margin-bottom:14px;">
-    <span style="display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #059669; font-size:11px; font-weight:800; padding:4px 12px; border-radius:6px; letter-spacing:0.6px;">TRANSPARANSI DANA PEMBANGUNAN</span>
-    <h3 style="color:#065f46; font-size:21px; margin:8px 0 4px; font-weight:800;">Laporan Keuangan Digital Pembangunan TPQ</h3>
-    <div style="font-size:13px; color:#475569;">Panitia Pembangunan TPQ Al-Istisyhad • <strong>Periode 20 Desember 2025 – 20 Desember 2026</strong></div>
-  </div>
-
-  <div style="background:#065f46; color:#ffffff; padding:9px 14px; border-radius:8px; font-size:12.5px; font-weight:700; margin-bottom:12px;">
-    POSISI PER 20 DES 2026 | Angka disalin langsung dari pembukuan resmi Panitia Pembangunan
-  </div>
-
-  <p style="font-size:13px; color:#334155; line-height:1.5; margin-bottom:16px;">
-    Supaya tidak salah baca: <strong>Total Dana Terhimpun</strong> adalah seluruh penerimaan dana pembangunan sejak awal hingga 20 Desember 2026. Sebagian besar sudah digunakan untuk biaya pembangunan fisik, dan yang masih tersisa adalah <strong>Dana Sisa</strong> di bawah ini.
-  </p>
-
-  <!-- 3 KARTU UTAMA -->
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px;">
-    <div style="background:#065f46; color:#ffffff; padding:16px; border-radius:10px; text-align:center;">
-      <div style="font-size:11px; font-weight:700; letter-spacing:0.6px; color:#a7f3d0;">TOTAL DANA TERHIMPUN</div>
-      <div style="font-size:21px; font-weight:800; margin:6px 0;">Rp 115.590.000</div>
-      <div style="font-size:11.5px; color:#d1fae5;">Seluruh sumber dana yang terhimpun selama periode laporan.</div>
-    </div>
-    <div style="background:#881313; color:#ffffff; padding:16px; border-radius:10px; text-align:center;">
-      <div style="font-size:11px; font-weight:700; letter-spacing:0.6px; color:#fecaca;">DANA TERPAKAI</div>
-      <div style="font-size:21px; font-weight:800; margin:6px 0;">Rp 106.699.500</div>
-      <div style="font-size:11.5px; color:#fee2e2;">92,3% dari Total Dana Terhimpun. Sudah digunakan untuk pembangunan.</div>
-    </div>
-    <div style="background:#ffffff; color:#1e293b; border:1px solid #cbd5e1; padding:16px; border-radius:10px; text-align:center;">
-      <div style="font-size:11px; font-weight:700; letter-spacing:0.6px; color:#b45309;">DANA SISA</div>
-      <div style="font-size:21px; font-weight:800; margin:6px 0; color:#0f172a;">Rp 8.950.000</div>
-      <div style="font-size:11.5px; color:#64748b;">7,7% dari Total Dana Terhimpun. Sama dengan Total Aset Kas yang ada.</div>
-    </div>
-  </div>
-
-  <!-- 3 KARTU SUB-ASET & UTANG -->
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:18px;">
-    <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:10px; text-align:center;">
-      <div style="font-size:11px; font-weight:700; color:#475569;">TOTAL ASET (AKTIVA LANCAR)</div>
-      <div style="font-size:18px; font-weight:800; color:#0f172a; margin:4px 0;">Rp 8.950.000</div>
-      <div style="font-size:11px; color:#64748b;">Kas tunai (dana cash) dan saldo rekening Bank BNI Panitia.</div>
-    </div>
-    <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:10px; text-align:center;">
-      <div style="font-size:11px; font-weight:700; color:#475569;">UTANG JANGKA PENDEK</div>
-      <div style="font-size:18px; font-weight:800; color:#0f172a; margin:4px 0;">Rp 59.500</div>
-      <div style="font-size:11px; color:#64748b;">Utang usaha jangka pendek yang tercatat di laporan keuangan.</div>
-    </div>
-    <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:10px; text-align:center;">
-      <div style="font-size:11px; font-weight:700; color:#475569;">SISA BERSIH SETELAH UTANG</div>
-      <div style="font-size:18px; font-weight:800; color:#065f46; margin:4px 0;">Rp 8.890.500</div>
-      <div style="font-size:11px; color:#64748b;">Dana Sisa Rp 8.950.000 dikurangi Utang Usaha Rp 59.500.</div>
-    </div>
-  </div>
-
-  <!-- VISUALISASI POSISI KEUANGAN -->
-  <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:14px;">
-    <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:12px;">📊 Visualisasi Posisi Keuangan (Satu Kali Pandangan)</div>
-    
-    <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">1. Proporsi Dana Terhimpun (Rp 115.590.000)</div>
-    <div style="display:flex; height:24px; border-radius:6px; overflow:hidden; font-size:11px; font-weight:700; color:#fff; margin-bottom:14px;">
-      <div style="width:92.3%; background:#881313; display:flex; align-items:center; justify-content:center;">Terpakai 92,3% (Rp 106,70 Jt)</div>
-      <div style="width:7.7%; background:#f59e0b; color:#0f172a; display:flex; align-items:center; justify-content:center;">7,7%</div>
-    </div>
-
-    <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">2. Komposisi Total Aset Lancar (Rp 8.950.000) vs Kewajiban</div>
-    <div style="display:flex; height:24px; border-radius:6px; overflow:hidden; font-size:11px; font-weight:700; color:#fff;">
-      <div style="width:99.3%; background:#065f46; display:flex; align-items:center; justify-content:center;">Sisa Bersih 99,3% (Rp 8.890.500)</div>
-      <div style="width:0.7%; background:#dc2626;" title="Utang 0,7% (Rp 59.500)"></div>
-    </div>
-    <div style="font-size:11px; color:#64748b; margin-top:4px; text-align:right;">Utang Jangka Pendek: 0,7% (Rp 59.500)</div>
-  </div>
-
-  <!-- BARIS SALDO & PJ KEUANGAN + DIAGRAM DONAT SUMBER DANA -->
-  <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:16px;">
-    <div style="font-size:12px; color:#334155; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding-bottom:10px; border-bottom:1px solid #e2e8f0; margin-bottom:14px;">
-      <span><strong>Saldo Awal:</strong> Rp 0</span>
-      <span><strong>Saldo Akhir / Aset:</strong> Rp 8.950.000</span>
-      <span><strong>Bendahara Panitia:</strong> Bpk. Busono &amp; Bpk. Moh Adli Ramon</span>
-    </div>
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:20px;">
-      <div style="position:relative; width:136px; height:136px;">
-        <svg viewBox="0 0 36 36" style="width:100%; height:100%; transform:rotate(-90deg);">
-          <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#065f46" stroke-width="5" stroke-dasharray="92.5 7.5" stroke-dashoffset="0"></circle>
-          <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#d97706" stroke-width="5" stroke-dasharray="5.1 94.9" stroke-dashoffset="-92.5"></circle>
-          <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#0284c7" stroke-width="5" stroke-dasharray="1.3 98.7" stroke-dashoffset="-97.6"></circle>
-          <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#64748b" stroke-width="5" stroke-dasharray="1.1 98.9" stroke-dashoffset="-98.9"></circle>
-        </svg>
-        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-          <span style="font-size:13px; font-weight:800; color:#065f46;">Rp 115,59 Jt</span>
-          <span style="font-size:10px; color:#64748b;">Sumber Dana</span>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="badge-lembaga">MASJID NURUL FALAH • DESA JUWANALAN, KEC. PATI, KAB. PATI</div>
+        <div class="hero-actions">
+          <a class="btn-mini wa" href="https://wa.me" target="_blank" rel="noopener">Hubungi TPQ (WA)</a>
+          <button class="btn-mini" onclick="shareWA()">Bagikan Tautan</button>
+          <button class="btn-mini" onclick="window.print()">Cetak / PDF</button>
         </div>
       </div>
-      <div style="font-size:12px; color:#1e293b; line-height:1.75;">
-        <div><span style="display:inline-block; width:10px; height:10px; background:#065f46; border-radius:2px; margin-right:6px;"></span><strong>Kas Masjid Nurul Falah (92,5%):</strong> Rp 106.900.000</div>
-        <div><span style="display:inline-block; width:10px; height:10px; background:#d97706; border-radius:2px; margin-right:6px;"></span><strong>Sumbangan Tunai Transfer BNI (5,1%):</strong> Rp 5.950.000</div>
-        <div><span style="display:inline-block; width:10px; height:10px; background:#0284c7; border-radius:2px; margin-right:6px;"></span><strong>Sumbangan Non-Tunai Material (1,3%):</strong> Rp 1.500.000</div>
-        <div><span style="display:inline-block; width:10px; height:10px; background:#64748b; border-radius:2px; margin-right:6px;"></span><strong>Sumbangan Non-Tunai &amp; Cash (1,1%):</strong> Rp 1.240.000</div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="arab" style="text-align:right; color:#fde68a; font-size:1.3rem; margin-bottom:4px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+          <h1>TPQ <span>Al-Istisyhad</span> Juwanalan Pati</h1>
+          <p class="hero-sub">Portal Transparansi Pembangunan Fisik &amp; Draf Induk Pendirian Lembaga Pendidikan Al-Qur'an Semi-Modern Berakar pada Tradisi Islam-Jawa.</p>
+          <div class="hero-meta">
+            <span>Mulai Pembangunan: <strong>23 November 2026</strong></span>
+            <span>Naungan: <strong>Takmir Masjid Nurul Falah</strong></span>
+          </div>
+        </div>
+        <div class="hero-photo-card">
+          <img src="gedung-tpq.jpg" alt="Gedung TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan Pati" />
+          <div class="hero-photo-caption">Gedung TPQ Al-Istisyhad — Masjid Nurul Falah, Juwanalan, Pati</div>
+        </div>
       </div>
+    </div>
+  </header>
+
+  <div class="container gate-wrapper">
+    <div class="gate-grid">
+      <button id="btnKamarLPJ" class="kamar-btn active-lpj" onclick="pilihKamar('lpj')">
+        <span class="kamar-tag lpj">Kamar 1 • Panitia Pembangunan</span>
+        <div class="kamar-title">
+          <span>1. LPJ Pembangunan Fisik TPQ</span>
+          <span>&rarr;</span>
+        </div>
+        <p class="kamar-desc">Dokumentasi video &amp; foto progres lapangan (mulai 23 Nov 2026), Bagan Struktur Lengkap Panitia Pembangunan, kanal donasi BNI/QRIS, serta laporan dana pembangunan.</p>
+        <div class="kamar-status" id="statusLPJ">&#9679; Sedang Ditampilkan</div>
+      </button>
+
+      <button id="btnKamarProp" class="kamar-btn" onclick="pilihKamar('prop')">
+        <span class="kamar-tag prop">Kamar 2 • Pengelola Pendidikan</span>
+        <div class="kamar-title">
+          <span>2. Proposal Operasional TPQ</span>
+          <span>&rarr;</span>
+        </div>
+        <p class="kamar-desc">Draf Induk Pendirian TPQ (Kata Pengantar, Bab I–XIV), Kurikulum 4 Jenjang, Tata Kelola Pengurus, RAB Perlengkapan Sarana (42 Item), &amp; Lampiran Santri.</p>
+        <div class="kamar-status" id="statusProp" style="color:#64748b;">Klik untuk membuka ruang proposal operasional</div>
+      </button>
     </div>
   </div>
 
-   <!-- CARA HITUNG -->
-  <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:8px;">Cara Hitung — Supaya Mudah Dijelaskan di Forum</div>
-  <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:18px; font-size:12.5px;">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:10px 14px; border-bottom:1px solid #f1f5f9;">
-      <strong style="color:#0f172a;">Dana Terpakai</strong>
-      <span style="color:#334155;">Total biaya pembangunan tercatat = <strong>Rp 106.699.500</strong></span>
-    </div>
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:10px 14px; border-bottom:1px solid #f1f5f9;">
-      <strong style="color:#0f172a;">Dana Sisa</strong>
-      <span style="color:#334155;">Rp 115.590.000 &minus; Rp 106.699.500 + Rp 59.500 (utang) = <strong>Rp 8.950.000</strong></span>
-    </div>
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; padding:10px 14px;">
-      <strong style="color:#0f172a;">Sisa Bersih</strong>
-      <span style="color:#334155;">Rp 8.950.000 (Aset) &minus; Rp 59.500 (Utang) = <strong>Rp 8.890.500</strong></span>
-    </div>
-  </div>
-
-  <!-- TABEL RINCIAN SUMBER DANA & ASET -->
-  <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:8px;">Rincian Sumber Dana dan Aset</div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:18px;">
-    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden;">
-      <div style="background:#065f46; color:#ffffff; padding:10px 12px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between;">
-        <span>Uraian Sumber Dana</span><span>Jumlah</span>
-      </div>
-      <div style="font-size:12.5px; color:#1e293b;">
-        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Kas Masjid Nurul Falah Juwanalan Pati</span><strong>Rp 106.900.000</strong></div>
-        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Sumbangan Tunai (Transfer Bank BNI)</span><strong>Rp 5.950.000</strong></div>
-        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Sumbangan Non Tunai Material Pembangunan</span><strong>Rp 1.500.000</strong></div>
-        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Sumbangan Non Tunai (HPS)</span><strong>Rp 650.000</strong></div>
-        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #cbd5e1;"><span>Sumbangan Tunai (Dana Cash)</span><strong>Rp 590.000</strong></div>
-        <div style="display:flex; justify-content:space-between; padding:10px 12px; background:#ecfdf5; color:#065f46; font-weight:800;"><span>Total Dana Terhimpun</span><span>Rp 115.590.000</span></div>
-      </div>
-    </div>
-
-    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; overflow:hidden; align-self:start;">
-      <div style="background:#1e3a8a; color:#ffffff; padding:10px 12px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between;">
-        <span>Uraian Aset (Aktiva Lancar)</span><span>Jumlah</span>
-      </div>
-      <div style="font-size:12.5px; color:#1e293b;">
-        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #f1f5f9;"><span>Kas Tunai Bank BNI Panitia (a.n. Muh Adli Ramon)</span><strong>Rp 5.950.000</strong></div>
-        <div style="display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid #cbd5e1;"><span>Kas Tunai (Dana Cash)</span><strong>Rp 3.000.000</strong></div>
-        <div style="display:flex; justify-content:space-between; padding:10px 12px; background:#eff6ff; color:#1e3a8a; font-weight:800;"><span>Total Aset</span><span>Rp 8.950.000</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- INFOGRAFIS PENGELUARAN -->
-  <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:16px;">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-      <span style="font-size:14px; font-weight:800; color:#065f46;">📊 Infografis Pengeluaran Dana Pembangunan</span>
-      <span style="background:#fef2f2; color:#991b1b; border:1px solid #fecaca; padding:4px 10px; border-radius:20px; font-size:11.5px; font-weight:700;">Total Biaya Tercatat: Rp 106.699.500 (100%)</span>
-    </div>
-
-    <div style="display:flex; height:14px; border-radius:8px; overflow:hidden; margin-bottom:14px;">
-      <div style="width:95.1%; background:#065f46;"></div>
-      <div style="width:2.4%; background:#b91c1c;"></div>
-      <div style="width:1.4%; background:#d97706;"></div>
-      <div style="width:1.1%; background:#2563eb;"></div>
-    </div>
-
-    <div style="font-size:12.5px;">
-      <div style="margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
-          <span>🟩 1. Biaya Kontraktor Pembangunan</span><span style="color:#065f46;">Rp 101.500.000 (95,1%)</span>
+  <main class="container">
+    <section id="panel-lpj" class="kamar-panel active">
+      <div class="section-card">
+        <div class="section-head">
+          <h2>A. Dokumentasi Tur Gedung Final Lengkap</h2>
+          <span class="pill-info gold">Tampak Depan • Samping • Interior Dalam</span>
         </div>
-        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:95.1%; background:#065f46; height:100%; border-radius:4px;"></div></div>
-      </div>
-
-      <div style="margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
-          <span>🟥 2. Biaya Makan Minum Pekerja</span><span style="color:#b91c1c;">Rp 2.600.000 (2,4%)</span>
+        <div class="final-media-grid">
+          <div class="media-box" id="boxVideoFinal">
+            <video controls preload="metadata" poster="foto-final.jpg" onerror="this.style.display='none'; document.getElementById('phVideoFinal').style.display='block';">
+              <source src="video-final.mp4" type="video/mp4" />
+            </video>
+            <div class="media-placeholder" id="phVideoFinal" style="display:none;">
+              <strong>Slot Video Tur Lengkap Gedung Final</strong>
+              <p style="font-size:0.82rem;">Menunggu unggahan video tur bangunan jadi (tampak depan, samping, ruang kelas, hingga area wudu).<br/>Nama file baku di repository: <code>video-final.mp4</code> (&lt; 10 MB)</p>
+            </div>
+          </div>
+          <div class="media-box" id="boxFotoFinal">
+            <img src="foto-final.jpg" alt="Foto Akhir Gedung TPQ Al-Istisyhad" onerror="this.style.display='none'; document.getElementById('phFotoFinal').style.display='block';" />
+            <div class="media-placeholder" id="phFotoFinal" style="display:none;">
+              <strong>Slot Foto Sampul Gedung Final</strong>
+              <p style="font-size:0.82rem;">Menunggu unggahan foto akhir bangunan.<br/>Nama file baku: <code>foto-final.jpg</code></p>
+            </div>
+          </div>
         </div>
-        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:4%; background:#b91c1c; height:100%; border-radius:4px;"></div></div>
       </div>
 
-      <div style="margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
-          <span>🟨 3. Biaya Kesekretariatan Panitia</span><span style="color:#b45309;">Rp 1.499.500 (1,4%)</span>
+      <div class="section-card">
+        <div class="section-head">
+          <h2>B. Progres Pembangunan Mingguan (Mulai 23 November 2026)</h2>
+          <span class="pill-info">8 Minggu Pelaksanaan • Foto &amp; Video Ringan</span>
         </div>
-        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:3%; background:#d97706; height:100%; border-radius:4px;"></div></div>
+        <div class="week-tabs" id="weekTabs"></div>
+        <div class="week-viewer" id="weekViewer"></div>
       </div>
 
+      <div class="section-card">
+        <div class="section-head">
+          <h2>C. Bagan Struktur Lengkap Panitia Pembangunan TPQ Al-Istisyhad</h2>
+          <span class="pill-info gold">Susunan Resmi Lengkap</span>
+        </div>
+        <p style="font-size:0.83rem; color:var(--slate-600); margin-bottom:12px;">Geser ke samping pada layar ponsel untuk melihat seluruh cabang struktur panitia dan kelima seksi pelaksana.</p>
+        <div class="org-chart">
+          <div class="org-tree">
+            <div class="org-node top">
+              <div class="org-role">Pelindung</div>
+              <div class="org-names">Bpk. Suharto (Ketua RW 5)</div>
+            </div>
+            <div class="org-line-v"></div>
+
+            <div class="org-row-2">
+              <div class="org-branch">
+                <div class="org-node">
+                  <div class="org-role">Penasehat</div>
+                  <div class="org-names">Bpk. Mudhofar (Ketua Ta'mir)<br/>Bpk. Jamal • Bpk. Mukharom<br/>Bpk. Bambang Budilaksono</div>
+                </div>
+              </div>
+              <div class="org-branch">
+                <div class="org-node">
+                  <div class="org-role">Pengawas</div>
+                  <div class="org-names">Bpk. Suyuti<br/>Bpk. Parimin<br/>Bpk. Handi</div>
+                </div>
+              </div>
+            </div>
+            <div class="org-line-v"></div>
+
+            <div class="org-node gold">
+              <div class="org-role">Ketua Panitia Pembangunan</div>
+              <div class="org-names" style="font-size:0.98rem;">Bpk. Pramono</div>
+              <div style="border-top:1px dashed #d97706; margin-top:6px; padding-top:5px;">
+                <div class="org-role">Wakil Ketua</div>
+                <div class="org-names">Bpk. Hariyono</div>
+              </div>
+            </div>
+            <div class="org-line-v"></div>
+
+            <div class="org-row-2">
+              <div class="org-branch">
+                <div class="org-node">
+                  <div class="org-role">Sekretaris</div>
+                  <div class="org-names">1. Bpk. Lilik<br/>2. Bpk. Hasan</div>
+                </div>
+              </div>
+              <div class="org-branch">
+                <div class="org-node">
+                  <div class="org-role">Bendahara</div>
+                  <div class="org-names">1. Bpk. Busono<br/>2. Bpk. Adli</div>
+                </div>
+              </div>
+            </div>
+            <div class="org-line-v"></div>
+
+            <div class="org-seksi-grid">
+              <div class="seksi-card">
+                <div class="seksi-title">Seksi Dana</div>
+                <ul class="seksi-list">
+                  <li>Bpk. Teguh (Ketua RT 01)</li>
+                  <li>Ibu Cucuk (Ketua RT 02)</li>
+                  <li>Bpk. Sutopo (Ketua RT 04)</li>
+                  <li>Bpk. Slamet (Ketua RT 05)</li>
+                  <li>Bpk. Joko Siswanto (RT 07)</li>
+                  <li>Ibu Isna (Bu RT 09)</li>
+                  <li>Bpk. Subadi (Wakil RT 10)</li>
+                  <li>Bpk. Aris Yudi (Ketua RT 11)</li>
+                </ul>
+              </div>
+
+              <div class="seksi-card">
+                <div class="seksi-title">Seksi Humas</div>
+                <ul class="seksi-list">
+                  <li>Bpk. Jaenal</li>
+                  <li>Bpk. Darius</li>
+                  <li>Bpk. Ristanto</li>
+                  <li>Bpk. Warno</li>
+                  <li>Bpk. Sudiyono</li>
+                </ul>
+              </div>
+
+              <div class="seksi-card">
+                <div class="seksi-title">Seksi Umum</div>
+                <ul class="seksi-list">
+                  <li>Bpk. Wiji</li>
+                  <li>Bpk. Muhtadi</li>
+                  <li>Bpk. Wanito</li>
+                  <li>Bpk. Gunadi</li>
+                  <li>Sdr. Heri</li>
+                  <li>Sdr. Heru</li>
+                  <li>Sdr. Hantok</li>
+                  <li>Bpk. Anjar</li>
+                  <li>Bpk. Rifai</li>
+                </ul>
+              </div>
+
+              <div class="seksi-card">
+                <div class="seksi-title">Seksi Konsumsi</div>
+                <ul class="seksi-list">
+                  <li>Ibu Niftah</li>
+                  <li>Ibu Mukharom</li>
+                  <li>Ibu Cuk</li>
+                  <li>Ibu Gunadi</li>
+                  <li>Ibu Handi</li>
+                  <li>Ibu Mala</li>
+                  <li>Ibu Septi</li>
+                  <li>Ibu Madiono</li>
+                  <li>Ibu Ariyanto</li>
+                </ul>
+              </div>
+
+              <div class="seksi-card">
+                <div class="seksi-title">Seksi Keamanan</div>
+                <ul class="seksi-list">
+                  <li>Bpk. Agung Subagyo</li>
+                  <li>Bpk. Partono</li>
+                  <li>Bpk. Agus</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <div class="section-card">
+        <div class="section-head">
+          <h2>D. Kanal Resmi Donasi Pembangunan &amp; Pertanggungjawaban Kas</h2>
+          <span class="pill-info">Kas Pembangunan Terpisah dari Kas Operasional</span>
+        </div>
+        <div class="donasi-grid">
+          <div class="qris-box">
+            <strong style="color:var(--emerald-900); font-size:0.88rem;">SCAN QRIS BNI</strong>
+            <img src="qris-tpq.jpg" alt="QRIS BNI Sekolah TPQ Al Istisyhad" />
+            <div style="font-weight:800; font-size:0.88rem;">Sekolah TPQ Al Istisyhad</div>
+            <div style="font-size:0.75rem; color:var(--slate-600);">NMID: ID1026658305382</div>
+          </div>
+          <div>
+            <div class="rek-card">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--emerald-800);">TRANSFER BANK BNI</div>
+              <div class="rek-number">2148970851</div>
+              <div style="font-size:0.88rem; font-weight:700;">a.n. Moh Adli Ramon</div>
+            </div>
+            <div class="rek-card" style="background:var(--gold-50); border-color:var(--gold-100);">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--gold-600);">KONFIRMASI DONASI PANITIA</div>
+              <p style="font-size:0.86rem; margin-top:4px;">&bull; <strong>Bpk. Pramono</strong> (Ketua Panitia): 0856-4083-2917<br/>&bull; <strong>Bpk. Adli</strong> (Bendahara): 0812-1512-0059</p>
+            </div>
+            <p style="font-size:0.82rem; color:var(--slate-600);"><strong>Batas Tugas &amp; Audit:</strong> Panitia Pembangunan mengelola kegiatan pembangunan fisik dan pelaporan dana pembangunan secara terbuka. Setelah mandat pembangunan selesai, panitia menyusun laporan akhir lengkap beserta berita acara serah terima gedung kepada Takmir Masjid Nurul Falah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <section id="panel-prop" class="kamar-panel">
+      <nav class="bab-nav">
+        <a href="#pengantar">Kata Pengantar</a>
+        <a href="#bab1">Bab I</a>
+        <a href="#bab2">Bab II</a>
+        <a href="#bab3">Bab III</a>
+        <a href="#bab4">Bab IV</a>
+        <a href="#bab5">Bab V</a>
+        <a href="#bab6">Bab VI</a>
+        <a href="#bab7">Bab VII</a>
+        <a href="#bab8">Bab VIII</a>
+        <a href="#bab9">Bab IX</a>
+        <a href="#bab10">Bab X (RAB Sarana)</a>
+        <a href="#bab11">Bab XI</a>
+        <a href="#bab12">Bab XII</a>
+        <a href="#bab13">Bab XIII</a>
+        <a href="#bab14">Bab XIV &amp; Lampiran</a>
+      </nav>
+
+      <div id="pengantar" class="bab-card tint-emerald">
+        <h3>Kata Pengantar</h3>
+        <div class="arab" style="font-size:1.25rem; margin-bottom:8px;">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</div>
+        <p>Puji syukur ke hadirat Allah SWT, pembangunan fisik gedung baru <strong>TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan, Pati</strong> berjalan bertahap sejak 23 November 2026. Gedung yang representatif adalah awal, bukan akhir. Faktor utama yang menentukan hidup dan berkembangnya sebuah lembaga pendidikan adalah kurikulum yang terarah, guru yang dihormati dan dihargai, pengelolaan administrasi yang tertib, serta kepercayaan penuh dari wali santri dan para donatur.</p>
+        <p>Proposal ini disusun sebagai draf induk pendirian dan pengembangan TPQ semi-modern yang profesional, namun tetap berakar kuat pada tradisi Islam-Jawa: sopan santun (<em>unggah-ungguh</em>), guyub rukun, hormat kepada guru dan orang tua, serta cinta masjid.</p>
+      </div>
+
+      <div id="bab1" class="bab-card">
+        <h3>Bab I • Pendahuluan, Latar Belakang &amp; Tujuan</h3>
+        <p><strong>Latar Belakang:</strong> Anak-anak di lingkungan Desa Juwanalan membutuhkan layanan pendidikan Al-Qur'an yang dekat, aman, tertib, dan menyenangkan. Kehadiran gedung baru TPQ Al-Istisyhad menjadi momentum untuk menata pembelajaran mengaji agar memiliki jenjang kurikulum, evaluasi capaian, dan tata kelola administrasi yang akuntabel.</p>
+        <ul>
+          <li>Menyelenggarakan pendidikan baca-tulis Al-Qur'an secara bertahap dan benar (tartil dan bertajwid).</li>
+          <li>Membentuk kebiasaan ibadah, akhlak mulia, kedisiplinan, dan kecintaan kepada masjid.</li>
+          <li>Menyediakan sistem penilaian harian dan rapor semester bagi setiap santri.</li>
+          <li>Membangun tata kelola lembaga yang transparan, terpisah dari kas pembangunan, dan berkelanjutan.</li>
+        </ul>
+      </div>
+
+      <div id="bab2" class="bab-card tint-gold">
+        <h3>Bab II • Identitas, Visi, Misi &amp; 5 Nilai Budaya Lembaga</h3>
+        <p><strong>Identitas:</strong> Taman Pendidikan Al-Qur'an (TPQ) Al-Istisyhad, bernaung di bawah Takmir Masjid Nurul Falah, Desa Juwanalan, Kec. Pati, Kab. Pati, Jawa Tengah. Sasaran: anak usia 4–12 tahun ke atas.</p>
+        <p><strong>Visi:</strong> Terwujudnya generasi Qur'ani yang fasih membaca Al-Qur'an, taat beribadah, berakhlak mulia, beradab Islami-Jawa, dan mencintai masjid.</p>
+        <p><strong>5 Nilai Budaya:</strong> (1) <em>Qur'ani</em>, (2) <em>Amanah</em>, (3) <em>Tertib</em>, (4) <em>Santun (Unggah-Ungguh)</em>, dan (5) <em>Guyub Rukun</em>.</p>
+      </div>
+
+      <div id="bab3" class="bab-card">
+        <h3>Bab III • Struktur Organisasi, Tata Kelola &amp; Pemisahan Tugas</h3>
+        <p>Masa bakti pengurus pengelola TPQ ditetapkan selama <strong>3 tahun</strong> berdasarkan musyawarah bersama Takmir Masjid Nurul Falah. Pengelolaan pendidikan operasional berdiri sendiri dan terpisah dari tugas Panitia Pembangunan Fisik.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Jabatan Pengelola</th><th>Pejabat / Keterangan</th><th>Tugas Pokok</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pembina / Penasehat</strong></td><td>Takmir Masjid Nurul Falah</td><td>Memberi arahan kebijakan dan menjaga keselarasan dengan program masjid.</td></tr>
+              <tr><td><strong>Kepala TPQ</strong></td><td><strong>Fulan bin Fulan</strong> <em>(Menunggu penetapan resmi)</em></td><td>Memimpin operasional pendidikan, membina guru, menjaga mutu, dan melaporkan kinerja.</td></tr>
+              <tr><td><strong>Sekretaris</strong></td><td>Ditetapkan melalui musyawarah</td><td>Mengelola buku induk santri, presensi, surat menyurat, notulen, dan arsip.</td></tr>
+              <tr><td><strong>Bendahara Operasional</strong></td><td>Ditetapkan melalui musyawarah</td><td>Mengelola kas pendidikan TPQ secara terpisah, mencatat transaksi, dan menyalurkan bisyaroh.</td></tr>
+              <tr><td><strong>Koordinator Kurikulum &amp; Asatidz</strong></td><td>Dewan Guru TPQ</td><td>Melaksanakan placement test, mengajar kelas, dan mengisi kartu prestasi harian.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="bab4" class="bab-card tint-sky">
+        <h3>Bab IV • Struktur Kurikulum, 4 Jenjang Kelas &amp; Muatan Lokal Jawa</h3>
+        <ul>
+          <li><strong>Jenjang 1 — Pra-TPQ / Persiapan (Usia 4–5 Tahun):</strong> Pengenalan huruf hijaiyah dasar, hafalan doa harian pendek, dan pembiasaan adab.</li>
+          <li><strong>Jenjang 2 — Dasar / Jilid Iqra' 1–3 atau Yanbu'a Pemula:</strong> Makharijul huruf, bacaan pendek-panjang dasar, praktik wudu, dan bacaan salat.</li>
+          <li><strong>Jenjang 3 — Menengah / Jilid Lanjutan 4–6:</strong> Hukum tajwid dasar, kelancaran bacaan, hafalan Juz 'Amma pilihan, dan praktik salat berjamaah.</li>
+          <li><strong>Jenjang 4 — Lanjutan / Tadarus Al-Qur'an &amp; Tahfidz:</strong> Tartil Al-Qur'an 30 Juz, tajwid lanjutan, hafalan surat pilihan, dan adab remaja masjid.</li>
+          <li><strong>Muatan Lokal Islami-Jawa:</strong> Pembiasaan <em>unggah-ungguh</em>, tutur kata santun kepada orang tua dan guru, tembang dolanan Islami, serta adab sowan.</li>
+        </ul>
+      </div>
+
+      <div id="bab5" class="bab-card">
+        <h3>Bab V • Metode Pembelajaran, Jadwal Harian &amp; Evaluasi</h3>
+        <p><strong>Metode Gabungan (Klasikal + Privat/Sorogan):</strong> 15 menit pembukaan klasikal &amp; murajaah doa/hafalan bersama, 35 menit setoran bacaan privat satu per satu menggunakan Kartu Prestasi Harian (<em>Mutaba'ah</em>), dan 10 menit penutup pembinaan adab serta persiapan salat berjamaah.</p>
+        <p><strong>Evaluasi:</strong> Pemetaan kemampuan awal (<em>placement test</em>), kenaikan jilid berbasis ketuntasan individu (tidak dipaksakan seragam), serta pembagian Rapor Semester TPQ.</p>
+      </div>
+
+      <div id="bab6" class="bab-card tint-emerald">
+        <h3>Bab VI • Dewan Asatidz (Guru), Hak &amp; Pembinaan Mutu</h3>
+        <p>Guru TPQ merupakan teladan utama santri yang menjaga kesabaran, keteladanan adab, dan kedisiplinan tanpa kekerasan fisik maupun verbal. Lembaga memberikan bisyaroh rutin sesuai kemampuan kas operasional serta ruang pembinaan metodologi pengajaran Al-Qur'an secara berkala.</p>
+      </div>
+
+      <div id="bab7" class="bab-card">
+        <h3>Bab VII • Santri, Kemitraan Wali &amp; Tata Tertib Mendidik</h3>
+        <p>Keberhasilan pendidikan bertumpu pada sinergi tiga pilar: <strong>Rumah – TPQ – Masjid</strong>. Wali santri menandatangani surat kesepakatan pendampingan belajar di rumah, ketertiban antar-jemput di area masjid, serta komunikasi terbuka dengan dewan guru.</p>
+      </div>
+
+      <div id="bab8" class="bab-card tint-sky">
+        <h3>Bab VIII • Administrasi Semi-Modern &amp; Identitas Visual</h3>
+        <p><strong>Delapan Perangkat Administrasi Wajib:</strong> (1) Buku Induk Santri, (2) Presensi Santri &amp; Guru, (3) Kartu Prestasi Harian, (4) Rapor Semester, (5) Buku Kas Keuangan, (6) Arsip Surat &amp; Notulen, (7) Buku Inventaris Barang, dan (8) Dokumentasi Kegiatan. Arsip fisik disimpan di lemari kantor TPQ dan dicadangkan dalam format Microsoft Excel / Google Drive.</p>
+      </div>
+
+      <div id="bab9" class="bab-card tint-gold">
+        <h3>Bab IX • Keuangan Operasional Bulanan &amp; Simulasi Kemandirian</h3>
+        <p><strong>Prinsip Utama:</strong> Kas operasional pendidikan dipisahkan secara tegas dari kas pembangunan fisik dan kas umum masjid. Infak syahriah disimulasikan sebesar <strong>Rp 20.000/santri/bulan</strong> (ditetapkan melalui musyawarah wali santri), dengan <strong>beasiswa gratis 100% bagi anak yatim dan keluarga dhuafa</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Skenario Santri Aktif</th><th class="num">Penerimaan/Bln</th><th>Alokasi Bisyaroh Guru</th><th>Operasional &amp; Cadangan Beasiswa</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Konservatif (25 santri)</strong></td><td class="num">Rp 500.000</td><td>3 guru &times; Rp 100.000 = Rp 300.000</td><td>Operasional Rp 120.000 + Cadangan Rp 80.000</td></tr>
+              <tr><td><strong>Dasar Awal (30 santri)</strong></td><td class="num">Rp 600.000</td><td>3 guru &times; Rp 100.000 = Rp 300.000</td><td>ATK/Listrik/Kebersihan Rp 150.000 + Cadangan Rp 150.000</td></tr>
+              <tr><td><strong>Berkembang (45 santri)</strong></td><td class="num">Rp 900.000</td><td>4 guru &times; Rp 100.000 = Rp 400.000</td><td>Operasional Rp 225.000 + Cadangan Rp 275.000</td></tr>
+              <tr><td><strong>Optimistis (60 santri)</strong></td><td class="num">Rp 1.200.000</td><td>5 guru &times; Rp 100.000 = Rp 500.000</td><td>Operasional Rp 300.000 + Cadangan Rp 400.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+                <div id="bab10" class="bab-card">
+        <h3>Bab X • Sarana Prasarana, Hardware &amp; Estimasi RAB Perlengkapan (Excel v2)</h3>
+        <p>Rencana kebutuhan pembelian sarana belajar, perangkat administrasi/elektronik, kebersihan, dan identitas visual disusun berdasarkan 3 skala prioritas (<strong>P1 - Wajib</strong> sebelum kelas dibuka, <strong>P2 - Penting</strong> bulan pertama, dan <strong>P3 - Penunjang</strong> bertahap).</p>
+
+        <div class="prio-summary-grid">
+          <div class="prio-box p1">
+            <div class="prio-label" style="color:#b91c1c;">P1 - Wajib (25 Item)</div>
+            <div class="prio-val">Rp 13.794.000</div>
+            <div class="prio-sub">Siap sebelum kelas perdana</div>
+          </div>
+          <div class="prio-box p2">
+            <div class="prio-label" style="color:#b45309;">P2 - Penting (13 Item)</div>
+            <div class="prio-val">Rp 5.135.000</div>
+            <div class="prio-sub">Minggu ke-1 s.d. bulan ke-1</div>
+          </div>
+          <div class="prio-box p3">
+            <div class="prio-label" style="color:#0369a1;">P3 - Penunjang (4 Item)</div>
+            <div class="prio-val">Rp 1.421.000</div>
+            <div class="prio-sub">Bertahap sesuai kas</div>
+          </div>
+          <div class="prio-box tot">
+            <div class="prio-label" style="color:var(--emerald-800);">Total Keseluruhan</div>
+            <div class="prio-val">Rp 20.350.000</div>
+            <div class="prio-sub">42 Jenis Item Lengkap</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Klasifikasi / Kelompok Kebutuhan</th><th class="num">Jumlah Jenis</th><th class="num">Subtotal Estimasi (Rp)</th></tr>
+            </thead>
+            <tbody id="rekapKategoriBody"></tbody>
+          </table>
+        </div>
+
+        <button class="btn-accordion" onclick="toggleRabDetail()">
+          <span>Lihat / Tutup Rincian Lengkap 42 Item Kebutuhan &amp; Harga Satuan</span>
+          <span id="rabArrow">&#9660;</span>
+        </button>
+
+        <div id="rabDetailWrap" style="display:none; margin-top:12px;">
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterRab('ALL', this)">Semua (42 Item)</button>
+            <button class="filter-btn" onclick="filterRab('P1', this)">P1 - Wajib</button>
+            <button class="filter-btn" onclick="filterRab('P2', this)">P2 - Penting</button>
+            <button class="filter-btn" onclick="filterRab('P3', this)">P3 - Penunjang</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Barang / Perangkat &amp; Kategori</th>
+                  <th>Prioritas</th>
+                  <th>Vol &amp; Satuan</th>
+                  <th class="num">Harga Satuan</th>
+                  <th class="num">Est. Jumlah</th>
+                </tr>
+              </thead>
+              <tbody id="rabDetailBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="bab11" class="bab-card tint-emerald">
+        <h3>Bab XI • Program Unggulan &amp; Kalender Pendidikan Tahunan</h3>
+        <p>Program pembiasaan meliputi <strong>Jumat Berkah &amp; Infaq Santri</strong>, <strong>Pesantren Kilat Ramadhan</strong>, <strong>Munaqosyah &amp; Wisuda Tahfidz Juz 'Amma</strong>, serta <strong>Pertemuan Triwulan Wali Santri</strong> yang disertai penyampaian laporan keuangan 1 lembar.</p>
+      </div>
+
+      <div id="bab12" class="bab-card">
+        <h3>Bab XII • Roadmap Pembukaan 90 Hari &amp; Gagasan 5 Tahun</h3>
+        <ul>
+          <li><strong>Hari 1–14:</strong> Musyawarah pengesahan pengurus pengelola, penetapan Kepala TPQ definitif, rekrutmen 3 guru awal, dan pengecekan sarana kelas.</li>
+          <li><strong>Hari 15–30:</strong> Pendaftaran santri baru, <em>placement test</em>, dan pembagian kelompok kelas.</li>
+          <li><strong>Hari 31–90:</strong> Kegiatan belajar berjalan rutin, penggunaan kartu prestasi harian, dan evaluasi 90 hari bersama wali santri.</li>
+          <li><strong>Visi 5 Tahun:</strong> Menjadikan TPQ Al-Istisyhad sebagai lembaga pendidikan Qur'ani berbasis masjid yang mandiri, tertib administrasi digital, dan rujukan di wilayah Pati.</li>
+        </ul>
+      </div>
+
+      <div id="bab13" class="bab-card tint-gold">
+        <h3>Bab XIII • Manajemen Risiko &amp; Strategi Penanganan</h3>
+        <p>Mengantisipasi keterlambatan infak dengan mekanisme beasiswa terbuka bagi keluarga kurang mampu, menjaga retensi guru melalui pembinaan dan ketepatan bisyaroh, serta menjaga keamanan antar-jemput santri di lingkungan halaman Masjid Nurul Falah.</p>
+      </div>
+
+      <div id="bab14" class="bab-card">
+        <h3>Bab XIV • Penutup, Lembar Pengesahan &amp; Perangkat Lampiran</h3>
+        <p>Demikian draf induk proposal pendirian dan operasional TPQ Al-Istisyhad ini disusun untuk dimusyawarahkan dan disempurnakan bersama Takmir Masjid Nurul Falah, Panitia Pembangunan, dan warga Juwanalan.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mengetahui, Ketua Takmir Masjid</th><th>Kepala TPQ Al-Istisyhad</th><th>Ketua Panitia Pembangunan</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding-top:42px;"><strong>Bpk. Mudhofar</strong></td>
+                <td style="padding-top:42px;"><strong>Fulan bin Fulan</strong> <em>(Menunggu Penetapan)</em></td>
+                <td style="padding-top:42px;"><strong>Bpk. Pramono</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.8rem; color:var(--slate-600); margin-top:12px;"><strong>Perangkat Lampiran Administrasi Siap Pakai (Tersedia di Sekretariat &amp; File Excel Induk):</strong> Lampiran A (Formulir Pendaftaran Santri), Lampiran B (Kartu Prestasi Harian / Mutaba'ah), Lampiran C (Format Rapor Semester), Lampiran D (Format Buku Kas Bulanan 1 Lembar), dan Lampiran E (Draft Surat Kesepakatan Wali Santri).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
       <div>
-        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:3px;">
-          <span>🟦 4. Biaya Umum Lainnya 1</span><span style="color:#1d4ed8;">Rp 1.100.000 (1,0%)</span>
-        </div>
-        <div style="background:#e2e8f0; height:7px; border-radius:4px;"><div style="width:2.5%; background:#2563eb; height:100%; border-radius:4px;"></div></div>
+        <strong style="color:#fff;">TPQ Al-Istisyhad • Masjid Nurul Falah Juwanalan, Pati</strong><br/>
+        <span>Portal Transparansi Pembangunan Fisik &amp; Draf Operasional Lembaga</span>
+      </div>
+      <div class="ha-sign">
+        <img src="logo-ha.png" alt="Logo HA" onerror="this.style.display='none'" />
+        <span>Disusun oleh <strong>Team 5 Pembangunan TPQ</strong></span>
       </div>
     </div>
-  </div>
-</div>
-</section>
+  </footer>
+  <script>
+    function pilihKamar(kamar) {
+      const pLpj = document.getElementById('panel-lpj');
+      const pProp = document.getElementById('panel-prop');
+      const bLpj = document.getElementById('btnKamarLPJ');
+      const bProp = document.getElementById('btnKamarProp');
+      const sLpj = document.getElementById('statusLPJ');
+      const sProp = document.getElementById('statusProp');
 
-<section style="background:#064e3b; color:#fff; padding:28px 16px; border-radius:14px; text-align:center; margin:28px auto; max-width:880px; border:2px solid #d97706;">
-  <div style="color:#fbbf24; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">ARSITEKTUR &amp; SISTEM DIGITAL TPQ</div>
-  <h3 style="margin:6px 0 4px; font-size:18px; color:#ffffff;">Disusun &amp; Dikelola oleh Team Panitia Pembangunan TPQ</h3>
-  <p style="margin:0 0 18px; font-size:13px; color:#d1fae5; font-style:italic;">TPQ Al-Istisyhad — Masjid Nurul Falah Juwanalan, Pati</p>
+      if (kamar === 'lpj') {
+        pLpj.classList.add('active'); pProp.classList.remove('active');
+        bLpj.classList.add('active-lpj'); bProp.classList.remove('active-prop');
+        sLpj.innerHTML = '&#9679; Sedang Ditampilkan'; sLpj.style.color = '#065f46';
+        sProp.innerHTML = 'Klik untuk membuka ruang proposal operasional'; sProp.style.color = '#64748b';
+      } else {
+        pProp.classList.add('active'); pLpj.classList.remove('active');
+        bProp.classList.add('active-prop'); bLpj.classList.remove('active-lpj');
+        sProp.innerHTML = '&#9679; Sedang Ditampilkan'; sProp.style.color = '#065f46';
+        sLpj.innerHTML = 'Klik untuk membuka ruang LPJ pembangunan fisik'; sLpj.style.color = '#64748b';
+      }
+    }
 
-  <div style="width:130px; height:130px; margin:0 auto 18px; background:#ffffff; border:3px solid #fbbf24; border-radius:50%; padding:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.35);">
-    <img src="logo-ha.png" alt="Logo HA - Team 5 Pembangunan TPQ" style="width:100%; height:100%; object-fit:contain;">
-  </div>
+    function shareWA() {
+      const url = window.location.href;
+      const text = encodeURIComponent("Assalamu'alaikum, berikut tautan Portal LPJ Pembangunan & Proposal Operasional TPQ Al-Istisyhad Masjid Nurul Falah Juwanalan Pati: " + url);
+      window.open("https://wa.me" + text, "_blank");
+    }
 
-  <div style="background:#ffffff; color:#1f2937; max-width:560px; margin:0 auto 14px; padding:18px; border-radius:10px;">
-    <div class="arab-lpmq" style="font-size:26px; font-weight:700; color:#064e3b; margin-bottom:8px;">بِي كَانَ مَا كَانَ وَبِي يَكُونُ مَا يَكُونُ</div>
-    <div style="font-size:12.5px; font-style:italic; color:#4b5563;">“Dengan (kekuasaan)-Ku ada segala sesuatu yang telah ada, dan dengan (kekuasaan)-Ku pula akan ada segala sesuatu yang akan ada.”</div>
-  </div>
+    const dataMingguan = [
+      { m: 1, tgl: "23 Nov – 29 Nov 2026", foto: "minggu-1.jpg", video: "minggu-1.mp4", ket: "Pembersihan lahan, pengukuran tapak, dan persiapan pondasi awal." },
+      { m: 2, tgl: "30 Nov – 06 Des 2026", foto: "minggu-2.jpg", video: "minggu-2.mp4", ket: "Pekerjaan pondasi, sloof, dan pemasangan struktur kolom utama." },
+      { m: 3, tgl: "07 Des – 13 Des 2026", foto: "minggu-3.jpg", video: "minggu-3.mp4", ket: "Pemasangan dinding bata/hebel ruang belajar dan teras TPQ." },
+      { m: 4, tgl: "14 Des – 20 Des 2026", foto: "minggu-4.jpg", video: "minggu-4.mp4", ket: "Pekerjaan ring balok, rangka atap, dan penutup atap gedung." },
+      { m: 5, tgl: "21 Des – 27 Des 2026", foto: "minggu-5.jpg", video: "minggu-5.mp4", ket: "Plesteran dinding, acian, dan pemasangan kusen pintu/jendela." },
+      { m: 6, tgl: "28 Des 2026 – 03 Jan 2027", foto: "minggu-6.jpg", video: "minggu-6.mp4", ket: "Pemasangan keramik lantai ruang kelas, teras, dan area wudu." },
+      { m: 7, tgl: "04 Jan – 10 Jan 2027", foto: "minggu-7.jpg", video: "minggu-7.mp4", ket: "Instalasi titik lampu, kelistrikan, plafon, dan sanitasi air." },
+      { m: 8, tgl: "11 Jan – 17 Jan 2027", foto: "minggu-8.jpg", video: "minggu-8.mp4", ket: "Pengecatan akhir, perapian halaman, dan pembersihan siap pakai." }
+    ];
 
-  <div style="background:#043927; border:1.5px solid #fbbf24; max-width:560px; margin:0 auto; padding:16px; border-radius:10px; color:#fef3c7; font-style:italic; font-size:13.5px; line-height:1.6;">
-    <p style="margin:0 0 10px;">“Perjuangan ini terdiri dari para pejuang-pejuang yang tidak konvensional dan tidak terkendali. Di sini menjadi saudara karena takdir yang bersumpah setia mengabdi pada perjuangan. Kita tidak memiliki beban masa lalu serta asal-usul yang harus dibanggakan.”</p>
-    <p style="margin:0;">“Di sini kita hadir untuk menunjukkan kesetiaan akan kebersamaan dalam perjuangan. Sebuah kekuatan yang menjadi tradisi luhur Nusantara.”</p>
-  </div>
-</section>
- 
+    function renderWeekTabs() {
+      const tabsEl = document.getElementById('weekTabs');
+      tabsEl.innerHTML = dataMingguan.map((item, idx) =>
+        `<button class="week-tab ${idx === 0 ? 'active' : ''}" onclick="pilihMinggu(${idx}, this)">Minggu ${item.m}</button>`
+      ).join('');
+      pilihMinggu(0, tabsEl.children[0]);
+    }
+
+    function pilihMinggu(idx, btnEl) {
+      document.querySelectorAll('.week-tab').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const d = dataMingguan[idx];
+      document.getElementById('weekViewer').innerHTML = `
+        <div class="week-viewer-header">
+          <div>
+            <strong style="color:var(--emerald-900); font-size:1rem;">Progres Minggu ke-${d.m} (${d.tgl})</strong>
+            <div style="font-size:0.83rem; color:var(--slate-600);">${d.ket}</div>
+          </div>
+          <span class="pill-info gold">Slot: ${d.foto} &amp; ${d.video}</span>
+        </div>
+        <div class="week-media-pair">
+          <div class="media-box">
+            <img src="${d.foto}" alt="Foto Progres Minggu ${d.m}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="media-placeholder" style="display:none;">
+              <strong>Foto Minggu ke-${d.m}</strong>
+              <p style="font-size:0.8rem;">Unggah file <code>${d.foto}</code> ke GitHub agar tampil otomatis.</p>
+            </div>
+          </div>
+          <div class="media-box">
+            <video controls preload="metadata" poster="${d.foto}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <source src="${d.video}" type="video/mp4" />
+            </video>
+            <div class="media-placeholder" style="display:none;">
+              <strong>Video Ringan Minggu ke-${d.m}</strong>
+              <p style="font-size:0.8rem;">Unggah file <code>${d.video}</code> (&lt; 10 MB) ke GitHub agar tampil otomatis.</p>
+            </div>
+          </div>
+        </div>`;
+    }
+    const dataRabV2 = [
+      {no:1,kat:"1. Meubelair & Ruang Belajar",nama:"Meja Lipat Belajar Santri",prio:"P1 - WAJIB",vol:"30 Unit",harga:85000,jml:2550000},
+      {no:2,kat:"1. Meubelair & Ruang Belajar",nama:"Karpet / Alas Lantai Kelas",prio:"P1 - WAJIB",vol:"4 Gulung/Set",harga:250000,jml:1000000},
+      {no:3,kat:"1. Meubelair & Ruang Belajar",nama:"Rak Penyimpanan Al-Qur'an & Jilid",prio:"P1 - WAJIB",vol:"2 Unit",harga:450000,jml:900000},
+      {no:4,kat:"1. Meubelair & Ruang Belajar",nama:"Rak Sandal & Sepatu Santri",prio:"P1 - WAJIB",vol:"2 Unit",harga:125000,jml:250000},
+      {no:5,kat:"1. Meubelair & Ruang Belajar",nama:"Meja & Kursi Guru / Sekretariat",prio:"P2 - PENTING",vol:"1 Set",harga:650000,jml:650000},
+      {no:6,kat:"1. Meubelair & Ruang Belajar",nama:"Lemari Arsip Tertutup (Berkunci)",prio:"P2 - PENTING",vol:"1 Unit",harga:1100000,jml:1100000},
+      {no:7,kat:"2. Alat Peraga & Papan Tulis",nama:"Papan Tulis Whiteboard Gantung/Stand",prio:"P1 - WAJIB",vol:"3 Unit",harga:280000,jml:840000},
+      {no:8,kat:"2. Alat Peraga & Papan Tulis",nama:"Spidol Boardmarker (Hitam, Biru, Merah)",prio:"P1 - WAJIB",vol:"1 Box (12 pcs)",harga:96000,jml:96000},
+      {no:9,kat:"2. Alat Peraga & Papan Tulis",nama:"Tinta Isi Ulang Spidol Whiteboard",prio:"P1 - WAJIB",vol:"3 Botol",harga:22000,jml:66000},
+      {no:10,kat:"2. Alat Peraga & Papan Tulis",nama:"Penghapus Papan Tulis Whiteboard",prio:"P1 - WAJIB",vol:"4 Pcs",harga:12000,jml:48000},
+      {no:11,kat:"2. Alat Peraga & Papan Tulis",nama:"Tongkat Penunjuk Bacaan (Tuding)",prio:"P1 - WAJIB",vol:"4 Pcs",harga:10000,jml:40000},
+      {no:12,kat:"2. Alat Peraga & Papan Tulis",nama:"Alat Peraga Klasikal Hijaiyah & Makhraj",prio:"P1 - WAJIB",vol:"1 Paket",harga:350000,jml:350000},
+      {no:13,kat:"2. Alat Peraga & Papan Tulis",nama:"Poster Tata Cara Wudu & Bacaan Salat",prio:"P2 - PENTING",vol:"1 Paket",harga:150000,jml:150000},
+      {no:14,kat:"2. Alat Peraga & Papan Tulis",nama:"Papan Bintang Prestasi Hafalan",prio:"P2 - PENTING",vol:"1 Unit",harga:125000,jml:125000},
+      {no:15,kat:"2. Alat Peraga & Papan Tulis",nama:"Papan Pengumuman & Laporan 1 Lembar",prio:"P2 - PENTING",vol:"1 Unit",harga:200000,jml:200000},
+      {no:16,kat:"3. Buku Ajar & Administrasi",nama:"Stok Awal Buku Jilid (Iqra' / Yanbu'a)",prio:"P1 - WAJIB",vol:"1 Paket (30 eks)",harga:450000,jml:450000},
+      {no:17,kat:"3. Buku Ajar & Administrasi",nama:"Mushaf Al-Qur'an Standar & Juz 'Amma",prio:"P1 - WAJIB",vol:"20 Eksemplar",harga:45000,jml:900000},
+      {no:18,kat:"3. Buku Ajar & Administrasi",nama:"Formulir Pendaftaran & Surat Wali",prio:"P1 - WAJIB",vol:"100 Lembar",harga:1000,jml:100000},
+      {no:19,kat:"3. Buku Ajar & Administrasi",nama:"Kartu Prestasi Harian (Mutaba'ah)",prio:"P1 - WAJIB",vol:"100 Eks",harga:2500,jml:250000},
+      {no:20,kat:"3. Buku Ajar & Administrasi",nama:"Buku Induk Santri & Buku Presensi",prio:"P1 - WAJIB",vol:"3 Buku",harga:35000,jml:105000},
+      {no:21,kat:"3. Buku Ajar & Administrasi",nama:"Buku Kas Keuangan & Kwitansi",prio:"P1 - WAJIB",vol:"2 Buku",harga:25000,jml:50000},
+      {no:22,kat:"3. Buku Ajar & Administrasi",nama:"Stempel Resmi & Bak Tinta TPQ",prio:"P1 - WAJIB",vol:"1 Set",harga:85000,jml:85000},
+      {no:23,kat:"3. Buku Ajar & Administrasi",nama:"ATK Harian Sekretariat & Guru",prio:"P1 - WAJIB",vol:"1 Paket",harga:150000,jml:150000},
+      {no:24,kat:"3. Buku Ajar & Administrasi",nama:"Buku Notulen Rapat & Inventaris Barang",prio:"P2 - PENTING",vol:"2 Buku",harga:30000,jml:60000},
+      {no:25,kat:"3. Buku Ajar & Administrasi",nama:"Buku Rapor Semester TPQ",prio:"P3 - PENUNJANG",vol:"100 Eks",harga:4000,jml:400000},
+      {no:26,kat:"4. Elektronik, Audio & Listrik",nama:"Lampu Penerangan Kelas & Teras",prio:"P1 - WAJIB",vol:"6 Titik/Unit",harga:45000,jml:270000},
+      {no:27,kat:"4. Elektronik, Audio & Listrik",nama:"Pengaman Stop Kontak & Jalur Kabel",prio:"P1 - WAJIB",vol:"1 Paket",harga:100000,jml:100000},
+      {no:28,kat:"4. Elektronik, Audio & Listrik",nama:"Kipas Angin Dinding / Plafon",prio:"P1 - WAJIB",vol:"3 Unit",harga:275000,jml:825000},
+      {no:29,kat:"4. Elektronik, Audio & Listrik",nama:"Laptop / Komputer Operasional TPQ",prio:"P1 - WAJIB",vol:"1 Unit",harga:3500000,jml:3500000},
+      {no:30,kat:"4. Elektronik, Audio & Listrik",nama:"Printer Warna (Cetak & Scan)",prio:"P2 - PENTING",vol:"1 Unit",harga:1650000,jml:1650000},
+      {no:31,kat:"4. Elektronik, Audio & Listrik",nama:"Flashdisk / Cloud Google Drive Backup",prio:"P2 - PENTING",vol:"1 Unit/Akun",harga:75000,jml:75000},
+      {no:32,kat:"4. Elektronik, Audio & Listrik",nama:"Speaker Aktif Portabel / Sound Kecil",prio:"P2 - PENTING",vol:"1 Unit",harga:550000,jml:550000},
+      {no:33,kat:"5. Kebersihan, Sanitasi & P3K",nama:"Sapu Ijuk, Pengki, Alat Pel & Keset",prio:"P1 - WAJIB",vol:"1 Paket",harga:150000,jml:150000},
+      {no:34,kat:"5. Kebersihan, Sanitasi & P3K",nama:"Tempat Sampah Tertutup",prio:"P1 - WAJIB",vol:"2 Unit",harga:45000,jml:90000},
+      {no:35,kat:"5. Kebersihan, Sanitasi & P3K",nama:"Kotak P3K & Obat Dasar Anak",prio:"P1 - WAJIB",vol:"1 Set",harga:175000,jml:175000},
+      {no:36,kat:"5. Kebersihan, Sanitasi & P3K",nama:"Perlengkapan Sanitasi Area Wudu & Toilet",prio:"P1 - WAJIB",vol:"1 Paket",harga:110000,jml:110000},
+      {no:37,kat:"5. Kebersihan, Sanitasi & P3K",nama:"Galon Air Minum, Pompa & Gelas Santri",prio:"P2 - PENTING",vol:"1 Set",harga:150000,jml:150000},
+      {no:38,kat:"6. Identitas Visual & Keamanan",nama:"Plang / Papan Nama Utama TPQ",prio:"P1 - WAJIB",vol:"1 Unit",harga:650000,jml:650000},
+      {no:39,kat:"6. Identitas Visual & Keamanan",nama:"Standing Banner / Poster QRIS BNI",prio:"P1 - WAJIB",vol:"1 Unit",harga:120000,jml:120000},
+      {no:40,kat:"6. Identitas Visual & Keamanan",nama:"Kotak Infaq & Kencleng Jumat Berkah",prio:"P2 - PENTING",vol:"1 Unit",harga:175000,jml:175000},
+      {no:41,kat:"6. Identitas Visual & Keamanan",nama:"Penanda / Pembatas Area Antar-Jemput",prio:"P3 - PENUNJANG",vol:"2 Unit",harga:85000,jml:170000},
+      {no:42,kat:"6. Identitas Visual & Keamanan",nama:"Seragam / ID Card Dewan Asatidz",prio:"P3 - PENUNJANG",vol:"5 Stel",harga:135000,jml:675000}
+    ];
+    const fmtRp = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+
+    function renderRab() {
+      const mapKat = {};
+      dataRabV2.forEach(item => {
+        if (!mapKat[item.kat]) mapKat[item.kat] = { count: 0, total: 0 };
+        mapKat[item.kat].count += 1;
+        mapKat[item.kat].total += item.jml;
+      });
+      let grandTotal = 0;
+      const rekapRows = Object.keys(mapKat).map(k => {
+        grandTotal += mapKat[k].total;
+        return `<tr><td><strong>${k}</strong></td><td class="num">${mapKat[k].count} item</td><td class="num"><strong>${fmtRp(mapKat[k].total)}</strong></td></tr>`;
+      }).join('');
+      document.getElementById('rekapKategoriBody').innerHTML = rekapRows +
+        `<tr style="background:#ecfdf5;"><td><strong>TOTAL KESELURUHAN (42 JENIS ITEM)</strong></td><td class="num"><strong>42 item</strong></td><td class="num"><strong style="color:#065f46; font-size:0.95rem;">${fmtRp(grandTotal)}</strong></td></tr>`;
+      filterRab('ALL', null);
+    }
+
+    function filterRab(kode, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const list = kode === 'ALL' ? dataRabV2 : dataRabV2.filter(x => x.prio.startsWith(kode));
+      document.getElementById('rabDetailBody').innerHTML = list.map(x => {
+        const cls = x.prio.startsWith('P1') ? 'badge-p1' : (x.prio.startsWith('P2') ? 'badge-p2' : 'badge-p3');
+        return `<tr>
+          <td>${x.no}</td>
+          <td><strong>${x.nama}</strong><div style="font-size:0.74rem; color:#64748b;">${x.kat}</div></td>
+          <td><span class="badge-prio ${cls}">${x.prio}</span></td>
+          <td>${x.vol}</td>
+          <td class="num">${fmtRp(x.harga)}</td>
+          <td class="num"><strong>${fmtRp(x.jml)}</strong></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function toggleRabDetail() {
+      const wrap = document.getElementById('rabDetailWrap');
+      const arrow = document.getElementById('rabArrow');
+      const open = wrap.style.display === 'none';
+      wrap.style.display = open ? 'block' : 'none';
+      arrow.innerHTML = open ? '&#9650;' : '&#9660;';
+    }
+
+    renderWeekTabs();
+    renderRab();
+  </script>
 </body>
 </html>
